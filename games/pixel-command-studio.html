@@ -58,13 +58,13 @@ function makeError(code,line,message){return{code,line,message}}
 function parse(){
   const source=code.value;
   if(source.length>MAX_SCRIPT_LENGTH)return{error:makeError('E001',0,'Скрипт слишком большой. Максимум 100 000 символов.')};
-  let lines=source.split(/\\r?\\n/),lineOffset=0;
-  if(lines.length&&/^\\s*```[a-zA-Z0-9_-]*\\s*$/.test(lines[0])){lines.shift();lineOffset=1;if(lines.length&&/^\\s*```\\s*$/.test(lines[lines.length-1]))lines.pop();}
+  let lines=source.split(/\r?\n/),lineOffset=0;
+  if(lines.length&&/^\s*```[a-zA-Z0-9_-]*\s*$/.test(lines[0])){lines.shift();lineOffset=1;if(lines.length&&/^\s*```\s*$/.test(lines[lines.length-1]))lines.pop();}
   let w=32,h=32,color='#000000',ops=[],commandCount=0,seenCanvas=false;
   for(let i=0;i<lines.length;i++){
     const lineNumber=i+1+lineOffset,raw=lines[i].trim();
     if(!raw||raw.startsWith('#')||raw.startsWith('//'))continue;
-    const p=raw.split(/[\\s,]+/),cmd=p.shift().toUpperCase(),n=p.map(Number);
+    const p=raw.split(/[\s,]+/),cmd=p.shift().toUpperCase(),n=p.map(Number);
     const fail=(code,message)=>({error:makeError(code,lineNumber,message)});
     const need=k=>{if(p.length!==k||n.some(v=>!Number.isSafeInteger(v)))throw makeError('E003',lineNumber,'Ожидается '+k+' целых чисел.');};
     if(!seenCanvas&&cmd!=='CANVAS')return fail('E002','Первая команда должна быть CANVAS.');
