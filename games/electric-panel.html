@@ -177,7 +177,7 @@ function gaussian(A,b){const n=b.length;for(let i=0;i<n;i++){let p=i;for(let r=i
 function solveCircuit(dt){
  const nodes=new Set(),fixed=new Map(),branches=[];
  const key=(id,port)=>id+':'+port;
- for(const o of items){nodes.add(key(o.id,0));nodes.add(key(o.id,1));o.current=0;o.power=0;o.voltage=0;o.portVoltages=[0,0]}
+ for(const o of items){nodes.add(key(o.id,0));nodes.add(key(o.id,1));o.current=0;o.power=0;if(o.type!=='battery')o.voltage=0;o.portVoltages=[0,0]}
  const sources=items.filter(o=>o.type==='battery'&&!o.broken);
  for(const s of sources){fixed.set(key(s.id,0),Number(s.voltage));fixed.set(key(s.id,1),0)}
  for(const o of items){if(o.type==='battery')continue;let r=1e9;
