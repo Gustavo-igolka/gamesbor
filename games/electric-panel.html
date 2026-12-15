@@ -159,7 +159,7 @@ function renderInspector(o){
  if(o.type==='battery')html+=field('Напряжение','voltage',o.voltage,'number','0.1','0.1','0.1')+'<small>Идеальный источник постоянного напряжения.</small>';
  if(o.type==='resistor')html+=field('Сопротивление','resistance',o.resistance,'number','0.1','0.1','1000000');
  if(o.type==='lamp')html+=field('Сопротивление','resistance',o.resistance,'number','0.1','0.1','1000000')+field('Номинальная мощность','ratedPower',o.ratedPower,'number','0.1','0.1','1000');
- if(o.type==='switch')html+='<div class="field"><label>Контакты</label><button class="btn '+(o.closed?'active':'')+'" id="switchToggle" style="width:100%">'+(o.closed?'Замкнуть цепь':'Разомкнуть цепь')+'</button></div>';
+ if(o.type==='switch')html+='<div class="field"><label>Контакты</label><button class="btn '+(o.closed?'active':'')+'" id="switchToggle" style="width:100%">'+(o.closed?'Разомкнуть цепь':'Замкнуть цепь')+'</button></div>';
  if(o.type==='fuse')html+=field('Номинальный ток','ratedCurrent',o.ratedCurrent,'number','0.1','0.1','1000')+(o.blown?'<button class="btn" id="replaceFuse" style="width:100%">Заменить предохранитель</button>':'');
  html+='<div class="section-title" style="margin:18px 0 6px">Текущие измерения</div>'+metric('Напряжение',format(o.voltage,3)+' В')+metric('Ток',format(o.current,3)+' А')+metric('Мощность',format(o.power,3)+' Вт')+metric('Температура',format(o.temp,1)+' °C')+metric('Состояние',o.broken||o.blown?'Обрыв':'Работает');
  html+='<div style="display:flex;gap:6px;margin-top:18px"><button class="btn" id="rotateBtn" style="flex:1">↻ Повернуть</button><button class="btn danger" id="deleteBtn" style="flex:1">Удалить</button></div>';
@@ -190,7 +190,7 @@ function solveCircuit(dt){
  const key=(id,port)=>id+':'+port;
  for(const o of items){nodes.add(key(o.id,0));nodes.add(key(o.id,1));o.current=0;o.power=0;if(o.type!=='battery')o.voltage=0;o.portVoltages=[0,0]}
  const sources=items.filter(o=>o.type==='battery'&&!o.broken);
- for(const s of sources){fixed.set(key(s.id,0),Number(s.voltage));fixed.set(key(s.id,1),0)}
+ for(const s of sources){fixed.set(key(s.id,0),0);fixed.set(key(s.id,1),Number(s.voltage))}
  for(const o of items){if(o.type==='battery')continue;let r=1e9;
   if(o.type==='resistor')r=o.broken?1e9:Math.max(.001,o.resistance*(1+Math.max(-.8,(o.temp-20)*.0004)));
   if(o.type==='lamp')r=o.broken?1e9:Math.max(.05,o.resistance*(1+Math.max(0,o.temp-20)*.0015));
@@ -208,7 +208,7 @@ function solveCircuit(dt){
  const values=N?gaussian(A,B):[],V=new Map(fixed);unknown.forEach((n,i)=>V.set(n,values[i]||0));
  for(const o of items)o.portVoltages=[V.get(key(o.id,0))||0,V.get(key(o.id,1))||0];
  for(const br of branches){const cur=((V.get(br.a)||0)-(V.get(br.b)||0))/br.r,pow=cur*cur*br.r;br.current=cur;br.power=pow;if(br.obj){br.obj.current=cur;br.obj.power=pow;br.obj.voltage=(V.get(br.a)||0)-(V.get(br.b)||0)}}
- for(const o of items){if(o.type==='battery'){const outgoing=branches.filter(b=>b.a===key(o.id,0)||b.b===key(o.id,0)).reduce((s,b)=>s+(b.a===key(o.id,0)?b.current:-b.current),0);o.current=Math.abs(outgoing);o.power=Math.abs(o.voltage*o.current);}}
+ for(const o of items){if(o.type==='battery'){const outgoing=branches.filter(b=>b.a===key(o.id,1)||b.b===key(o.id,1)).reduce((s,b)=>s+(b.a===key(o.id,1)?b.current:-b.current),0);o.current=Math.abs(outgoing);o.power=Math.abs(o.voltage*o.current);}}
  if(dt>0){
   for(const o of items){if(o.type==='battery'||o.type==='switch')continue;
    const capacity=o.type==='lamp'?.18:o.type==='fuse'?.35:7;
@@ -222,6 +222,10 @@ function solveCircuit(dt){
   energy+=branches.reduce((s,b)=>s+b.power,0)*dt;
  }
  const source=sources[0],maxV=source?Math.abs(source.voltage):0,totalCurrent=source?source.current:0,totalPower=source?source.power:0;
+ const adjacency=new Map();const link=(a,b)=>{if(!adjacency.has(a))adjacency.set(a,[]);adjacency.get(a).push(b)};
+ for(const br of branches){if(br.r<1e8){link(br.a,br.b);link(br.b,br.a)}}
+ let complete=false;if(source){const start=key(source.id,1),goal=key(source.id,0),queue=[start],seen=new Set(queue);while(queue.length){const n=queue.shift();if(n===goal){complete=true;break}for(const next of adjacency.get(n)||[])if(!seen.has(next)){seen.add(next);queue.push(next)}}}
+ $('bottomNote').textContent=!source?'Добавь источник постоянного напряжения':complete?(totalCurrent>0.0001?'Цепь замкнута · ток течёт':'Цепь замкнута · проверь напряжение и параметры'):'Нет замкнутого контура · проверь провода и выключатель';
  $('voltageOut').innerHTML=format(maxV,2)+' <small>В</small>';$('currentOut').innerHTML=format(totalCurrent,3)+' <small>А</small>';$('powerOut').innerHTML=format(totalPower,2)+' <small>Вт</small>';$('energyOut').innerHTML=format(energy,3)+' <small>Дж</small>';
  const hottest=items.reduce((m,o)=>Math.max(m,o.temp),ambient);$('tempOut').innerHTML=format(hottest,1)+' <small>°C</small>';
  
