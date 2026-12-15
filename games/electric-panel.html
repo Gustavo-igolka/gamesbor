@@ -7,7 +7,7 @@
 <style>
 :root{color-scheme:light;--ink:#17212b;--muted:#718096;--line:#dce2e8;--panel:#f7f9fb;--blue:#2878d0;--green:#15976a;--red:#d84a4a}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink);background:#f4f6f8}button,input{font:inherit}button{cursor:pointer}
-.app{height:100dvh;display:grid;grid-template-rows:54px minmax(0,1fr) 76px;gap:0}
+.app{height:100dvh;display:grid;grid-template-rows:54px minmax(0,1fr) 88px;gap:0}
 .topbar{display:flex;align-items:center;gap:16px;padding:0 16px;background:#fff;border-bottom:1px solid var(--line);z-index:3}
 .brand{font-weight:850;letter-spacing:1.5px;font-size:15px;white-space:nowrap}.brand span{color:var(--blue)}.labname{font-size:12px;color:var(--muted);border-left:1px solid var(--line);padding-left:15px}
 .top-actions{margin-left:auto;display:flex;align-items:center;gap:7px}.status{font-size:11px;font-weight:700;color:var(--green);display:flex;align-items:center;gap:6px;margin-right:8px}.dot{width:7px;height:7px;border-radius:50%;background:currentColor}
@@ -22,11 +22,11 @@
 .field{margin:12px 0}.field label{display:flex;justify-content:space-between;gap:8px;font-size:10px;color:#778494;margin-bottom:6px}.field input{width:100%;border:1px solid var(--line);border-radius:6px;padding:7px 8px;font-size:12px;color:#243244;background:#fff}.field input:focus{outline:2px solid #d5e8fb;border-color:#8bb9e7}.field small{display:block;color:#9aa4b0;font-size:9px;margin-top:4px}
 .metric{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #edf0f3;font-size:11px}.metric span:first-child{color:#7d8997}.metric strong{font-variant-numeric:tabular-nums;font-weight:700}
 .pill{display:inline-flex;padding:4px 7px;border-radius:20px;background:#eaf7f1;color:#14865f;font-size:9px;font-weight:750}.pill.warn{background:#fff4e5;color:#b56b12}.pill.bad{background:#ffeded;color:#c23d3d}
-.bottom{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding:10px 15px;background:#fff;border-top:1px solid var(--line);z-index:2}.readouts{display:flex;align-items:center;gap:25px;min-width:0}.readout{display:flex;flex-direction:column;gap:3px;min-width:65px}.readout label{font-size:9px;color:#8a96a4;text-transform:uppercase;letter-spacing:.7px}.readout strong{font-size:15px;font-variant-numeric:tabular-nums}.readout strong small{font-size:10px;color:#84909e;font-weight:500}.bottom-note{font-size:10px;color:#8995a2;white-space:nowrap}
+.bottom{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding:9px 15px;background:#f8fafc;border-top:1px solid var(--line);z-index:2}.readouts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;gap:9px;min-width:0}.readout{display:flex;flex-direction:column;justify-content:center;gap:5px;min-width:0;padding:8px 12px;background:#fff;border:1px solid #e5eaf0;border-radius:9px;box-shadow:0 2px 5px #1e293b08}.readout label{font-size:9px;color:#7c8998;text-transform:uppercase;letter-spacing:.8px;font-weight:750}.readout strong{font-size:19px;font-variant-numeric:tabular-nums;letter-spacing:-.35px;color:#172b42}.readout strong small{font-size:11px;color:#8290a0;font-weight:600;letter-spacing:0}.bottom-note{font-size:10px;color:#8995a2;white-space:nowrap}
 .toast{position:absolute;left:50%;bottom:18px;transform:translate(-50%,12px);background:#1e2937;color:#fff;border-radius:7px;padding:9px 13px;font-size:11px;opacity:0;pointer-events:none;transition:.2s;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}
 .mobile-tabs{display:none}
 @media(max-width:850px){.workspace{grid-template-columns:145px minmax(0,1fr) 205px}.sidebar{padding:10px 7px}.inspector{padding:10px}.part{min-height:67px}.readouts{gap:13px}}
-@media(max-width:620px){.app{grid-template-rows:48px minmax(0,1fr) 66px}.topbar{padding:0 9px;gap:8px}.labname{display:none}.brand{font-size:13px}.top-actions{gap:4px}.top-actions .btn{padding:6px 7px;font-size:10px}.status{font-size:0;margin-right:2px}.workspace{grid-template-columns:76px minmax(0,1fr)}.sidebar{padding:8px 5px}.section-title{font-size:8px;margin:4px 2px 8px}.palette{grid-template-columns:1fr;gap:5px}.part{min-height:58px;padding:5px 2px}.part svg{width:28px;height:21px}.part span{font-size:8px}.hint{display:none}.inspector{position:absolute;right:0;top:48px;bottom:66px;width:210px;z-index:4;box-shadow:-8px 0 25px #1e293b12;transform:translateX(100%);transition:transform .2s}.inspector.open{transform:translateX(0)}.stage-help{font-size:9px;left:7px;top:7px}.bottom{padding:7px 8px;grid-template-columns:1fr}.readouts{justify-content:space-between;gap:5px}.readout{min-width:0}.readout strong{font-size:13px}.readout label{font-size:8px}.bottom-note{display:none}.zoom{right:7px;bottom:7px}}
+@media(max-width:620px){.app{grid-template-rows:48px minmax(0,1fr) 82px}.topbar{padding:0 9px;gap:8px}.labname{display:none}.brand{font-size:13px}.top-actions{gap:4px}.top-actions .btn{padding:6px 7px;font-size:10px}.status{font-size:0;margin-right:2px}.workspace{grid-template-columns:76px minmax(0,1fr)}.sidebar{padding:8px 5px}.section-title{font-size:8px;margin:4px 2px 8px}.palette{grid-template-columns:1fr;gap:5px}.part{min-height:58px;padding:5px 2px}.part svg{width:28px;height:21px}.part span{font-size:8px}.hint{display:none}.inspector{position:absolute;right:0;top:48px;bottom:66px;width:210px;z-index:4;box-shadow:-8px 0 25px #1e293b12;transform:translateX(100%);transition:transform .2s}.inspector.open{transform:translateX(0)}.stage-help{font-size:9px;left:7px;top:7px}.bottom{padding:5px 6px;grid-template-columns:1fr}.readouts{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.readout{min-width:0;padding:5px 4px;gap:3px;border-radius:6px}.readout strong{font-size:12px;letter-spacing:-.4px}.readout strong small{font-size:8px}.readout label{font-size:7px;letter-spacing:0}.bottom-note{display:none}.zoom{right:7px;bottom:7px}}
 </style>
 </head>
 <body>
@@ -59,7 +59,7 @@
   </aside>
   <section class="stage-wrap" id="stageWrap">
     <canvas class="stage" id="stage"></canvas>
-    <div class="stage-help">ЛКМ — выбрать / двигать · контакт → контакт — соединить · ПКМ — свойства</div>
+    <div class="stage-help">Вид сверху · ЛКМ — выбрать / двигать · контакты — соединить · ПКМ — свойства</div>
     <div class="zoom"><button id="zoomOut">−</button><button id="zoomReset">100%</button><button id="zoomIn">+</button></div>
     <div class="toast" id="toast"></div>
   </section>
@@ -76,7 +76,7 @@
     <div class="readout"><label>Энергия</label><strong id="energyOut">0.000 <small>Дж</small></strong></div>
     <div class="readout"><label>Температура</label><strong id="tempOut">20.0 <small>°C</small></strong></div>
   </div>
-  <div class="bottom-note" id="bottomNote">Постоянный ток · расчёт цепи в реальном времени</div>
+  <div class="bottom-note" id="bottomNote">Вид сверху · без физики · постоянный ток</div>
 </footer>
 </div>
 <script>
@@ -103,7 +103,7 @@ function makeItem(type,x,y,extra){
 function add(type){
  if(type==='wire'){wireStart=null;toast('Выбери контакт компонента, затем второй контакт.');return}
  if(type==='meter'){meterMode=true;toast('Выбери два контакта для измерения напряжения.');return}
- const p=screenToWorld(wrap.clientWidth/2,wrap.clientHeight/2);const o=makeItem(type,p.x+(Math.random()-.5)*35,p.y+(Math.random()-.5)*35);select(o.id);render();toast(defs[type].name+' добавлен.');
+ const p=screenToWorld(wrap.clientWidth/2,wrap.clientHeight/2);const o=makeItem(type,p.x,p.y);select(o.id);render();toast(defs[type].name+' добавлен.');
 }
 function resize(){const r=wrap.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);canvas.style.width=r.width+'px';canvas.style.height=r.height+'px';ctx.setTransform(dpr,0,0,dpr,0,0);render()}
 function screenToWorld(x,y){return{x:(x-view.x)/view.scale,y:(y-view.y)/view.scale}}
@@ -125,7 +125,7 @@ function render(){
  if(pointer){const p=screenToWorld(pointer.x,pointer.y),hit=findPort(p);if(hit){ctx.beginPath();ctx.arc(hit.point.x,hit.point.y,9/view.scale,0,Math.PI*2);ctx.strokeStyle='#2878d0';ctx.lineWidth=1.5/view.scale;ctx.stroke()}}
 }
 function drawWire(w){
- const a=items.find(o=>o.id===w.a.item),b=items.find(o=>o.id===w.b.item);if(!a||!b)return;const p=portPos(a,w.a.index),q=portPos(b,w.b.index),sag=Math.min(70,distance(p,q)*.12);
+ const a=items.find(o=>o.id===w.a.item),b=items.find(o=>o.id===w.b.item);if(!a||!b)return;const p=portPos(a,w.a.index),q=portPos(b,w.b.index),sag=0;
  ctx.save();ctx.lineCap='round';ctx.strokeStyle='#fff';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.quadraticCurveTo((p.x+q.x)/2,(p.y+q.y)/2+sag,q.x,q.y);ctx.stroke();ctx.strokeStyle=w.current>.001?'#d85a45':'#2878d0';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.quadraticCurveTo((p.x+q.x)/2,(p.y+q.y)/2+sag,q.x,q.y);ctx.stroke();
  if(w.current>.001){ctx.fillStyle='#d85a45';const t=(simTime*0.45)%1;ctx.beginPath();ctx.arc(p.x+(q.x-p.x)*t,p.y+(q.y-p.y)*t,2.4,0,Math.PI*2);ctx.fill()}ctx.restore();
 }
@@ -164,7 +164,7 @@ function renderInspector(o){
  html+='<div class="section-title" style="margin:18px 0 6px">Текущие измерения</div>'+metric('Напряжение',format(o.voltage,3)+' В')+metric('Ток',format(o.current,3)+' А')+metric('Мощность',format(o.power,3)+' Вт')+metric('Температура',format(o.temp,1)+' °C')+metric('Состояние',o.broken||o.blown?'Обрыв':'Работает');
  html+='<div style="display:flex;gap:6px;margin-top:18px"><button class="btn" id="rotateBtn" style="flex:1">↻ Повернуть</button><button class="btn danger" id="deleteBtn" style="flex:1">Удалить</button></div>';
  box.innerHTML=html;
- box.querySelectorAll('[data-prop]').forEach(inp=>inp.addEventListener('change',()=>{o[inp.dataset.prop]=Number(inp.value);solveCircuit(0);renderInspector(o);render()}));
+ box.querySelectorAll('[data-prop]').forEach(inp=>{\n  const apply=()=>{const v=Number(inp.value);if(inp.value!==''&&Number.isFinite(v)){o[inp.dataset.prop]=v;solveCircuit(0);render()}};\n  inp.addEventListener('input',apply);\n  inp.addEventListener('change',()=>{apply();renderInspector(o)});\n });
  const sw=$('switchToggle');if(sw)sw.onclick=()=>{o.closed=!o.closed;solveCircuit(0);renderInspector(o);render()};
  const rf=$('replaceFuse');if(rf)rf.onclick=()=>{o.blown=false;o.temp=ambient;o.health=100;renderInspector(o);render();toast('Предохранитель заменён.')};
  const rot=$('rotateBtn');if(rot)rot.onclick=()=>{o.angle=(o.angle+90)%360;render()};
@@ -234,7 +234,7 @@ $('meterTool').onclick=()=>add('meter');
 $('zoomIn').onclick=()=>zoom(1.15);$('zoomOut').onclick=()=>zoom(.87);$('zoomReset').onclick=()=>{view={x:0,y:0,scale:1};$('zoomReset').textContent='100%';render()};
 function zoom(f){view.scale=Math.max(.45,Math.min(2.2,view.scale*f));$('zoomReset').textContent=Math.round(view.scale*100)+'%';render()}
 $('pauseBtn').onclick=()=>{paused=!paused;$('pauseBtn').textContent=paused?'▶ Продолжить':'Ⅱ Пауза';$('runStatus').style.color=paused?'#bd8736':'#15976a';$('runStatus').querySelector('span').textContent=paused?'ПАУЗА':'СИМУЛЯЦИЯ'};
-$('stepBtn').onclick=()=>{if(!paused){paused=true;$('pauseBtn').textContent='▶ Продолжить'}physicsStep(1/30);solveCircuit(1/30);render()};
+$('stepBtn').onclick=()=>{if(!paused){paused=true;$('pauseBtn').textContent='▶ Продолжить'}solveCircuit(1/30);render()};
 $('closeInspector').onclick=()=>$('inspector').classList.remove('open');
 $('demoBtn').onclick=()=>{
  items=[];wires=[];selected=null;energy=0;nextId=1;
@@ -268,8 +268,8 @@ function physicsStep(dt){
  // Flexible leads behave like slack tethers: pulling a connected component stretches the lead.
  for(const w of wires){const a=items.find(o=>o.id===w.a.item),b=items.find(o=>o.id===w.b.item);if(!a||!b)continue;const p=portPos(a,w.a.index),q=portPos(b,w.b.index),dx=q.x-p.x,dy=q.y-p.y,len=Math.hypot(dx,dy)||1;w.restLength=w.restLength||len+24;if(len>w.restLength){const accel=Math.min(180,(len-w.restLength)*1.7),nx=dx/len,ny=dy/len;a.vx+=nx*accel*dt/(1+a.mass*5);a.vy+=ny*accel*dt/(1+a.mass*5);b.vx-=nx*accel*dt/(1+b.mass*5);b.vy-=ny*accel*dt/(1+b.mass*5)}}
 }
-function tick(t){if(!lastTime)lastTime=t;const dt=Math.min(.04,(t-lastTime)/1000);lastTime=t;if(!paused){simTime+=dt;physicsStep(dt);solveCircuit(dt);render()}requestAnimationFrame(tick)}
-window.addEventListener('keydown',e=>{if(e.key==='Delete'||e.key==='Backspace'){if(selected)removeItem(selected)}if(e.key==='Escape'){wireStart=null;meterMode=false;render()}if(e.key.toLowerCase()==='r'&&selected){const o=items.find(v=>v.id===selected);if(o){o.angle=(o.angle+90)%360;render()}}});
+function tick(t){if(!lastTime)lastTime=t;const dt=Math.min(.04,(t-lastTime)/1000);lastTime=t;if(!paused){simTime+=dt;solveCircuit(dt);render()}requestAnimationFrame(tick)}
+window.addEventListener('keydown',e=>{const target=e.target;const editing=target&&(target.tagName==='INPUT'||target.tagName==='TEXTAREA'||target.tagName==='SELECT'||target.isContentEditable);if((e.key==='Delete'||e.key==='Backspace')&&!editing){if(selected)removeItem(selected)}if(e.key==='Escape'){wireStart=null;meterMode=false;render()}if(e.key.toLowerCase()==='r'&&selected){const o=items.find(v=>v.id===selected);if(o){o.angle=(o.angle+90)%360;render()}}});
 window.addEventListener('resize',()=>{resize();if(selected)renderInspector(items.find(o=>o.id===selected))});
 resize();solveCircuit(0);requestAnimationFrame(tick);
 })();
