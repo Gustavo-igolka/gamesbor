@@ -59,24 +59,20 @@ var HZ1=[
 [650,1300,'2 · Присед',['S — присесть и пролезть в узкий тоннель','Сверху его не обойти']],
 [1300,2000,'3 · Шипы и враги',['Шипы и враги — смерть, но чекпоинт рядом','Перепрыгни. W — заморозить мир (таймер при этом идёт)']],
 [2000,2650,'4 · Рывок и Shift',['Shift — бег быстрее, прыжки длиннее','Q в воздухе — рывок вперёд (раз за прыжок)','Эту пропасть без Q не перепрыгнуть']],
-[2650,3700,'5 · Воздушные действия',['E — хоп, T — ракета вверх, Z — тормоз, X — разворот','Каждое — раз за прыжок. C — откат на 1 секунду','S S в воздухе — пикирование · A D A D — флип']],
+[2650,3700,'5 · Контроль в воздухе',['Q — рывок вперёд, Z — тормоз (каждое — раз за прыжок)','S S в воздухе — пикирование · A D A D — флип']],
 [3700,4700,'6 · Батут и финиш',['Прыгни на батут и держи Space — подбросит выше','Залети на уступ с флагом — это финиш']]];
 var FIN=12650,FY=300,END=12900,HZ=[],md=0,mn='main',sel=0,back='main',MY=170;
 var lvn=1,cb=[],flp=0,note=['',0],AC=null,NT={KeyA:262,KeyS:294,KeyD:330,KeyW:392,Space:440,ShiftLeft:494};
 function tone(f,d){ try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); var o=AC.createOscillator(),a=AC.createGain(); o.type='triangle'; o.frequency.value=f; a.gain.value=0.04; a.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+d); o.connect(a); a.connect(AC.destination); o.start(); o.stop(AC.currentTime+d); }catch(e){} }
 function say(m){ note=[m,50]; }
-var ACT={KeyQ:'рывок',KeyE:'хоп',KeyZ:'тормоз',KeyX:'разворот',KeyC:'перемотка',KeyT:'ракета'},hist=[],fd=1,us={},seen={},cdC=0;
+var ACT={KeyQ:'рывок',KeyZ:'тормоз'},fd=1,us={},seen={};
 try{ seen=JSON.parse(localStorage.getItem('spag_seen')||'{}'); }catch(e){ seen={}; }
 function doAct(k){
  var a=ACT[k];
- if(!a||(onG==0&&us[k])||(k=='KeyC'&&(cdC>0||hist.length<40))){ return; }
+ if(!a||(onG==0&&us[k])){ return; }
  if(onG==0){ us[k]=1; }
  if(k=='KeyQ'){ bx=bx+fd*7; vy=Math.min(vy,-2); }
- else if(k=='KeyE'){ vy=-6; }
  else if(k=='KeyZ'){ vy=0; bx=0; }
- else if(k=='KeyX'){ bx=-bx; vx=-vx; fd=-fd; }
- else if(k=='KeyC'){ x=hist[0][0]; y=hist[0][1]; vy=0; cdC=180; }
- else if(k=='KeyT'){ vy=-13; }
  seen[k]=1; try{ localStorage.setItem('spag_seen',JSON.stringify(seen)); }catch(e){}
  // --- достижения: действия ---
  if (seen['KeyQ']) rkcUnlock('dash');
@@ -215,12 +211,12 @@ function zz(a,b,cc,dd2){
  return -1;
 }
 function oops(){
- dd=dd+1; x=cpx; y=cpy; vx=0; vy=0; crouch=0; h=36; flash=20; bx=0; chg=0; hist=[]; us={};
+ dd=dd+1; x=cpx; y=cpy; vx=0; vy=0; crouch=0; h=36; flash=20; bx=0; chg=0; us={};
  // --- достижение: первая смерть ---
  if (!hasDied) { hasDied = true; rkcUnlock('first_death'); }
  if(1==1){ZZZ++;}
 }
-function reset(){ x=50;y=364;vx=0;vy=0;t=0;tm=0;st=0;won=0;dd=0;cpx=50;cpy=364;crouch=0;h=36;rd=-1;flash=0;bx=0;chg=0;jb=0;ct=0;sl=0;onG=0;hist=[];us={}; }
+function reset(){ x=50;y=364;vx=0;vy=0;t=0;tm=0;st=0;won=0;dd=0;cpx=50;cpy=364;crouch=0;h=36;rd=-1;flash=0;bx=0;chg=0;jb=0;ct=0;sl=0;onG=0;us={}; }
 function fmt(s){ var m=Math.floor(s/60);var ss=Math.floor(s%60);var cs=Math.floor((s*100)%100);
  return (m<10?'0':'')+m+':'+(ss<10?'0':'')+ss+'.'+(cs<10?'0':'')+cs; }
 
@@ -430,7 +426,7 @@ function drawMenu(){
    g.fillStyle='#fff'; g.font='bold 16px'+F; g.fillText(kc,kx+26,ky+22); g.font='9px'+F; g.fillText(lb,kx+26,ky+42);
   } }
   g.font='14px'+F; g.fillStyle='#fff'; g.fillText('Space — прыжок · Shift — ускорение · Esc / P — меню',400,336);
-  g.fillText('S S в воздухе — пикирование · A D A D — флип',400,364); g.fillText('Q, E, Z, X, T — раз за прыжок · C — откат на 1 с',400,390);
+  g.fillText('S S в воздухе — пикирование · A D A D — флип',400,364); g.fillText('Q — рывок · Z — тормоз (раз за прыжок)',400,390);
  }
  for(u=0;u<it.length;u++){
   if(u==sel){ g.fillStyle='rgba(255,217,59,0.18)'; g.fillRect(250,MY+u*46-22,300,38); }
@@ -446,7 +442,7 @@ function loop(ts){
  drawStuff();
  if(mn){ drawMenu(); }
  if(onG==1){ flp=0; us={}; }
- if(!mn){ hist.push([x,y]); if(hist.length>60){ hist.shift(); } if(cdC>0){ cdC--; } }
+
  if(note[1]>0&&!mn){ note[1]--; g.textAlign='center'; g.font='bold 20px ui-monospace,monospace'; g.fillStyle='#fff'; g.fillText(note[0],400,300); }
  if(won==1&&md==2&&!mn){ g.textAlign='center'; g.font='bold 16px ui-monospace,monospace'; g.fillStyle='#ffd93b'; g.fillText('Enter — уровень '+(lvn+1),400,298); }
  pe.style.visibility=(mn=='main'||mn=='help')?'hidden':'visible';
