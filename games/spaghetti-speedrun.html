@@ -240,7 +240,12 @@ function doStuff(){
  if(K.KeyD){q=1;}
  if(K.KeyA&&K.KeyD){q=0;}
  if(K.ShiftLeft||K.ShiftRight){spd=1.8;}else{spd=1;}
- vx=q*2.6*spd;
+ var targetVx=q*2.6*spd;
+ if(crouch==1){ targetVx=targetVx*0.5; }
+ // Инерция: плавный разгон и торможение; в воздухе управление слабее.
+ var accel=q==0?(onG==1?0.20:0.045):(onG==1?0.28:0.12);
+ vx=vx+(targetVx-vx)*accel;
+ if(Math.abs(vx)<0.025&&q==0){ vx=0; }
  if(K.KeyA||K.KeyD||K.Space){st=1;}
  // --- достижение: первые шаги ---
  if (st && !hasMoved) { hasMoved = true; rkcUnlock('first_move'); }
