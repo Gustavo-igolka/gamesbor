@@ -112,7 +112,7 @@ function portPos(o,i){const d=defs[o.type],p=d.ports[i],a=o.angle*Math.PI/180;re
 function distance(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
 function findPort(p){let best=null,bd=15/view.scale;for(const o of items){for(let i=0;i<2;i++){const q=portPos(o,i),d=distance(p,q);if(d<bd){bd=d;best={item:o.id,index:i,point:q}}}}return best}
 function findItem(p){for(let i=items.length-1;i>=0;i--){const o=items[i],d=defs[o.type];const dx=p.x-o.x,dy=p.y-o.y,a=-o.angle*Math.PI/180,lx=dx*Math.cos(a)-dy*Math.sin(a),ly=dx*Math.sin(a)+dy*Math.cos(a);if(Math.abs(lx)<d.w/2&&Math.abs(ly)<d.h/2)return o}return null}
-function select(id){selected=id;const o=items.find(v=>v.id===id);renderInspector(o);render()}
+function select(id){selected=id;const o=items.find(v=>v.id===id);renderInspector(o);$('inspector').classList.toggle('open',window.innerWidth<=620&&!!o);render()}
 function render(){
  const w=wrap.clientWidth,h=wrap.clientHeight;ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);const dpr=Math.min(devicePixelRatio||1,2);ctx.setTransform(dpr*view.scale,0,0,dpr*view.scale,dpr*view.x,dpr*view.y);
  // Pure white working field; only subtle technical guide dots.
@@ -234,7 +234,7 @@ $('meterTool').onclick=()=>add('meter');
 $('zoomIn').onclick=()=>zoom(1.15);$('zoomOut').onclick=()=>zoom(.87);$('zoomReset').onclick=()=>{view={x:0,y:0,scale:1};$('zoomReset').textContent='100%';render()};
 function zoom(f){view.scale=Math.max(.45,Math.min(2.2,view.scale*f));$('zoomReset').textContent=Math.round(view.scale*100)+'%';render()}
 $('pauseBtn').onclick=()=>{paused=!paused;$('pauseBtn').textContent=paused?'▶ Продолжить':'Ⅱ Пауза';$('runStatus').style.color=paused?'#bd8736':'#15976a';$('runStatus').querySelector('span').textContent=paused?'ПАУЗА':'СИМУЛЯЦИЯ'};
-$('stepBtn').onclick=()=>{if(!paused){paused=true;$('pauseBtn').textContent='▶ Продолжить'}solveCircuit(1/30);render()};
+$('stepBtn').onclick=()=>{if(!paused){paused=true;$('pauseBtn').textContent='▶ Продолжить'}physicsStep(1/30);solveCircuit(1/30);render()};
 $('closeInspector').onclick=()=>$('inspector').classList.remove('open');
 $('demoBtn').onclick=()=>{
  items=[];wires=[];selected=null;energy=0;nextId=1;
