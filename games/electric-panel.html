@@ -164,7 +164,18 @@ function renderInspector(o){
  html+='<div class="section-title" style="margin:18px 0 6px">Текущие измерения</div>'+metric('Напряжение',format(o.voltage,3)+' В')+metric('Ток',format(o.current,3)+' А')+metric('Мощность',format(o.power,3)+' Вт')+metric('Температура',format(o.temp,1)+' °C')+metric('Состояние',o.broken||o.blown?'Обрыв':'Работает');
  html+='<div style="display:flex;gap:6px;margin-top:18px"><button class="btn" id="rotateBtn" style="flex:1">↻ Повернуть</button><button class="btn danger" id="deleteBtn" style="flex:1">Удалить</button></div>';
  box.innerHTML=html;
- box.querySelectorAll('[data-prop]').forEach(inp=>{\n  const apply=()=>{const v=Number(inp.value);if(inp.value!==''&&Number.isFinite(v)){o[inp.dataset.prop]=v;solveCircuit(0);render()}};\n  inp.addEventListener('input',apply);\n  inp.addEventListener('change',()=>{apply();renderInspector(o)});\n });
+ box.querySelectorAll('[data-prop]').forEach(inp=>{
+  const apply=()=>{
+   const v=Number(inp.value);
+   if(inp.value!==''&&Number.isFinite(v)){
+    o[inp.dataset.prop]=v;
+    solveCircuit(0);
+    render();
+   }
+  };
+  inp.addEventListener('input',apply);
+  inp.addEventListener('change',()=>{apply();renderInspector(o)});
+ });
  const sw=$('switchToggle');if(sw)sw.onclick=()=>{o.closed=!o.closed;solveCircuit(0);renderInspector(o);render()};
  const rf=$('replaceFuse');if(rf)rf.onclick=()=>{o.blown=false;o.temp=ambient;o.health=100;renderInspector(o);render();toast('Предохранитель заменён.')};
  const rot=$('rotateBtn');if(rot)rot.onclick=()=>{o.angle=(o.angle+90)%360;render()};
