@@ -97,7 +97,7 @@ const ambient=20;
 function makeItem(type,x,y,extra){
  const d=defs[type];if(!d)return null;
  const defaults={battery:{voltage:12},resistor:{resistance:24},lamp:{resistance:24,ratedPower:6},switch:{closed:true},fuse:{resistance:.05,ratedCurrent:1,blown:false}};
- const o=Object.assign({id:nextId++,type,x,y,angle:0,temp:ambient,health:100,voltage:0,current:0,power:0,broken:false},defaults[type]||{},extra||{});
+ const o=Object.assign({id:nextId++,type,x,y,angle:0,temp:ambient,health:100,voltage:0,current:0,power:0,broken:false,vx:0,vy:0,angularVelocity:0,mass:({battery:.32,resistor:.012,lamp:.055,switch:.075,fuse:.018}[type]||.05),portVoltages:[0,0]},defaults[type]||{},extra||{});
  items.push(o);return o;
 }
 function add(type){
@@ -125,8 +125,7 @@ function render(){
  if(pointer){const p=screenToWorld(pointer.x,pointer.y),hit=findPort(p);if(hit){ctx.beginPath();ctx.arc(hit.point.x,hit.point.y,9/view.scale,0,Math.PI*2);ctx.strokeStyle='#2878d0';ctx.lineWidth=1.5/view.scale;ctx.stroke()}}
 }
 function drawWire(w){
- const a=items.find(o=>o.id===w.a.item),b=items.find(o=>o.id===w.b.item);if(!a||!b)return;const p=portPos(a,w.a.index),q=portPos(b,w.b.index);
- ctx.save();ctx.lineCap='round';ctx.strokeStyle='#fff';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();ctx.strokeStyle=w.current>.001?'#d85a45':'#2878d0';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();
+ const a=items.find(o=>o.id===w.a.item),b=items.find(o=>o.id===w.b.item);if(!a||!b)return;const p=portPos(a,w.a.index),q=portPos(b,w.b.index),sag=Math.min(70,distance(p,q)*.12);\n ctx.save();ctx.lineCap='round';ctx.strokeStyle='#fff';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.quadraticCurveTo((p.x+q.x)/2,(p.y+q.y)/2+sag,q.x,q.y);ctx.stroke();ctx.strokeStyle=w.current>.001?'#d85a45':'#2878d0';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.quadraticCurveTo((p.x+q.x)/2,(p.y+q.y)/2+sag,q.x,q.y);ctx.stroke();
  if(w.current>.001){ctx.fillStyle='#d85a45';const t=(simTime*0.45)%1;ctx.beginPath();ctx.arc(p.x+(q.x-p.x)*t,p.y+(q.y-p.y)*t,2.4,0,Math.PI*2);ctx.fill()}ctx.restore();
 }
 function drawItem(o){
@@ -177,7 +176,7 @@ function gaussian(A,b){const n=b.length;for(let i=0;i<n;i++){let p=i;for(let r=i
 function solveCircuit(dt){
  const nodes=new Set(),fixed=new Map(),branches=[];
  const key=(id,port)=>id+':'+port;
- for(const o of items){nodes.add(key(o.id,0));nodes.add(key(o.id,1));o.current=0;o.power=0;o.voltage=0}
+ for(const o of items){nodes.add(key(o.id,0));nodes.add(key(o.id,1));o.current=0;o.power=0;o.voltage=0;o.portVoltages=[0,0]}
  const sources=items.filter(o=>o.type==='battery'&&!o.broken);
  for(const s of sources){fixed.set(key(s.id,0),Number(s.voltage));fixed.set(key(s.id,1),0)}
  for(const o of items){if(o.type==='battery')continue;let r=1e9;
@@ -194,8 +193,7 @@ function solveCircuit(dt){
   if(ia!==undefined){A[ia][ia]+=g;if(ib!==undefined)A[ia][ib]-=g;else if(va!==undefined)B[ia]+=g*va}
   if(ib!==undefined){A[ib][ib]+=g;if(ia!==undefined)A[ib][ia]-=g;else if(vb!==undefined)B[ib]+=g*vb}
  }
- const values=N?gaussian(A,B):[],V=new Map(fixed);unknown.forEach((n,i)=>V.set(n,values[i]||0));
- for(const br of branches){const cur=((V.get(br.a)||0)-(V.get(br.b)||0))/br.r,pow=cur*cur*br.r;br.current=cur;br.power=pow;if(br.obj){br.obj.current=cur;br.obj.power=pow;br.obj.voltage=(V.get(br.a)||0)-(V.get(br.b)||0)}}
+ const values=N?gaussian(A,B):[],V=new Map(fixed);unknown.forEach((n,i)=>V.set(n,values[i]||0));\n for(const o of items)o.portVoltages=[V.get(key(o.id,0))||0,V.get(key(o.id,1))||0];\n for(const br of branches){const cur=((V.get(br.a)||0)-(V.get(br.b)||0))/br.r,pow=cur*cur*br.r;br.current=cur;br.power=pow;if(br.obj){br.obj.current=cur;br.obj.power=pow;br.obj.voltage=(V.get(br.a)||0)-(V.get(br.b)||0)}}
  for(const o of items){if(o.type==='battery'){const outgoing=branches.filter(b=>b.a===key(o.id,0)||b.b===key(o.id,0)).reduce((s,b)=>s+(b.a===key(o.id,0)?b.current:-b.current),0);o.current=Math.abs(outgoing);o.power=Math.abs(o.voltage*o.current);}}
  if(dt>0){
   for(const o of items){if(o.type==='battery'||o.type==='switch')continue;
@@ -212,13 +210,13 @@ function solveCircuit(dt){
  const source=sources[0],maxV=source?Math.abs(source.voltage):0,totalCurrent=source?source.current:0,totalPower=source?source.power:0;
  $('voltageOut').innerHTML=format(maxV,2)+' <small>В</small>';$('currentOut').innerHTML=format(totalCurrent,3)+' <small>А</small>';$('powerOut').innerHTML=format(totalPower,2)+' <small>Вт</small>';$('energyOut').innerHTML=format(energy,3)+' <small>Дж</small>';
  const hottest=items.reduce((m,o)=>Math.max(m,o.temp),ambient);$('tempOut').innerHTML=format(hottest,1)+' <small>°C</small>';
- if(selected)renderInspector(items.find(o=>o.id===selected));
+ 
 }
-function connect(a,b){if(a.item===b.item&&a.index===b.index)return;if(wires.some(w=>(w.a.item===a.item&&w.a.index===a.index&&w.b.item===b.item&&w.b.index===b.index)||(w.b.item===a.item&&w.b.index===a.index&&w.a.item===b.item&&w.a.index===b.index))){toast('Эти контакты уже соединены.');return}wires.push({id:nextId++,a:{item:a.item,index:a.index},b:{item:b.item,index:b.index},current:0});wireStart=null;solveCircuit(0);render();toast('Провод подключён.')}
+function connect(a,b){if(a.item===b.item&&a.index===b.index)return;if(wires.some(w=>(w.a.item===a.item&&w.a.index===a.index&&w.b.item===b.item&&w.b.index===b.index)||(w.b.item===a.item&&w.b.index===a.index&&w.a.item===b.item&&w.a.index===b.index))){toast('Эти контакты уже соединены.');return}const oa=items.find(o=>o.id===a.item),ob=items.find(o=>o.id===b.item),pa=portPos(oa,a.index),pb=portPos(ob,b.index);wires.push({id:nextId++,a:{item:a.item,index:a.index},b:{item:b.item,index:b.index},current:0,restLength:distance(pa,pb)+24});wireStart=null;solveCircuit(0);render();toast('Провод подключён.')}
 function pointerDown(e){const r=canvas.getBoundingClientRect(),sx=e.clientX-r.left,sy=e.clientY-r.top,p=screenToWorld(sx,sy);pointer={x:sx,y:sy};
  if(e.button===1||e.button===2){pan={x:e.clientX-view.x,y:e.clientY-view.y};canvas.classList.add('grabbing');e.preventDefault();return}
  const port=findPort(p);
- if(port){if(meterMode){if(!window._meterFirst){window._meterFirst=port;toast('Первая точка выбрана. Выбери второй контакт.')}else{const a=window._meterFirst,b=port;const oa=items.find(o=>o.id===a.item),ob=items.find(o=>o.id===b.item);const va=oa.voltage*(a.index===0?1:0),vb=ob.voltage*(b.index===0?1:0);toast('Измерение между выбранными контактами: '+format(Math.abs(va-vb),3)+' В');window._meterFirst=null;meterMode=false}}else if(wireStart){connect(wireStart,{item:port.item,index:port.index})}else{wireStart={item:port.item,index:port.index};toast('Теперь выбери второй контакт.')}render();return}
+ if(port){if(meterMode){if(!window._meterFirst){window._meterFirst=port;toast('Первая точка выбрана. Выбери второй контакт.')}else{const a=window._meterFirst,b=port;const oa=items.find(o=>o.id===a.item),ob=items.find(o=>o.id===b.item);const va=oa.portVoltages[a.index]||0,vb=ob.portVoltages[b.index]||0;toast('Измерение между выбранными контактами: '+format(Math.abs(va-vb),3)+' В');window._meterFirst=null;meterMode=false}}else if(wireStart){connect(wireStart,{item:port.item,index:port.index})}else{wireStart={item:port.item,index:port.index};toast('Теперь выбери второй контакт.')}render();return}
  const o=findItem(p);if(o){select(o.id);drag={id:o.id,dx:p.x-o.x,dy:p.y-o.y};return}
  select(null);if(wireStart){wireStart=null;render()}
 }
@@ -240,13 +238,34 @@ $('demoBtn').onclick=()=>{
  const b=makeItem('battery',180,190,{voltage:12}),s=makeItem('switch',370,190,{closed:true}),r=makeItem('resistor',560,190,{resistance:24}),l=makeItem('lamp',560,370,{resistance:24,ratedPower:6});
  const b2=makeItem('resistor',180,370,{resistance:.05});b2.hidden=true;
  // Series loop with a small return lead: battery -> switch -> resistor -> lamp -> battery.
- wires.push({id:nextId++,a:{item:b.id,index:0},b:{item:s.id,index:0},current:0},{id:nextId++,a:{item:s.id,index:1},b:{item:r.id,index:0},current:0},{id:nextId++,a:{item:r.id,index:1},b:{item:l.id,index:0},current:0},{id:nextId++,a:{item:l.id,index:1},b:{item:b.id,index:1},current:0});
+ wires.push({id:nextId++,a:{item:b.id,index:0},b:{item:s.id,index:0},current:0},{id:nextId++,a:{item:s.id,index:1},b:{item:r.id,index:0},current:0},{id:nextId++,a:{item:r.id,index:1},b:{item:l.id,index:0},current:0},{id:nextId++,a:{item:l.id,index:1},b:{item:b.id,index:1},current:0});for(const w of wires){const aa=items.find(o=>o.id===w.a.item),bb=items.find(o=>o.id===w.b.item);w.restLength=distance(portPos(aa,w.a.index),portPos(bb,w.b.index))+24}
  items=items.filter(o=>!o.hidden);select(b.id);solveCircuit(0);render();toast('Демо-схема собрана. Переключай выключатель и меняй сопротивление.');
 };
 $('saveBtn').onclick=()=>{const data={version:1,items,wires,energy,nextId};localStorage.setItem('electrolab-save',JSON.stringify(data));toast('Эксперимент сохранён в этом браузере.')};
 $('loadBtn').onclick=()=>{try{const d=JSON.parse(localStorage.getItem('electrolab-save')||'null');if(!d)throw 0;items=d.items||[];wires=d.wires||[];energy=d.energy||0;nextId=d.nextId||1;selected=null;renderInspector(null);solveCircuit(0);render();toast('Эксперимент загружен.')}catch(e){toast('Сохранённый эксперимент не найден.')}};
 function toast(s){const el=$('toast');el.textContent=s;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),2100)}
-function tick(t){if(!lastTime)lastTime=t;const dt=Math.min(.05,(t-lastTime)/1000);lastTime=t;if(!paused){simTime+=dt;solveCircuit(dt);render()}requestAnimationFrame(tick)}
+function physicsStep(dt){
+ const floor=screenToWorld(0,wrap.clientHeight-18).y;
+ // Gravity, floor contact and simple rigid-body collisions for every component.
+ for(const o of items){
+  o.vx=o.vx||0;o.vy=o.vy||0;o.angularVelocity=o.angularVelocity||0;
+  o.vy+=420*dt;o.x+=o.vx*dt;o.y+=o.vy*dt;o.angle+=o.angularVelocity*dt;
+  const halfH=defs[o.type].h/2;
+  if(o.y+halfH>floor){o.y=floor-halfH;if(o.vy>35)o.vy=-o.vy*.12;else o.vy=0;o.vx*=Math.pow(.12,dt);o.angularVelocity*=Math.pow(.08,dt)}
+ }
+ for(let pass=0;pass<2;pass++)for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){
+  const a=items[i],b=items[j],da=defs[a.type],db=defs[b.type];
+  const dx=b.x-a.x,dy=b.y-a.y,ox=(da.w+db.w)/2-Math.abs(dx),oy=(da.h+db.h)/2-Math.abs(dy);
+  if(ox>0&&oy>0){
+   const invA=1/a.mass,invB=1/b.mass,sum=invA+invB;
+   if(ox<oy){const sign=dx>=0?1:-1;a.x-=sign*ox*(invA/sum);b.x+=sign*ox*(invB/sum);const rel=(b.vx-a.vx)*sign;if(rel<0){const impulse=-(1.12)*rel/sum;a.vx-=impulse*invA*sign;b.vx+=impulse*invB*sign}}
+   else{const sign=dy>=0?1:-1;a.y-=sign*oy*(invA/sum);b.y+=sign*oy*(invB/sum);const rel=(b.vy-a.vy)*sign;if(rel<0){const impulse=-(1.12)*rel/sum;a.vy-=impulse*invA*sign;b.vy+=impulse*invB*sign}}
+  }
+ }
+ // Flexible leads behave like slack tethers: pulling a connected component stretches the lead.
+ for(const w of wires){const a=items.find(o=>o.id===w.a.item),b=items.find(o=>o.id===w.b.item);if(!a||!b)continue;const p=portPos(a,w.a.index),q=portPos(b,w.b.index),dx=q.x-p.x,dy=q.y-p.y,len=Math.hypot(dx,dy)||1;w.restLength=w.restLength||len+24;if(len>w.restLength){const accel=Math.min(180,(len-w.restLength)*1.7),nx=dx/len,ny=dy/len;a.vx+=nx*accel*dt/(1+a.mass*5);a.vy+=ny*accel*dt/(1+a.mass*5);b.vx-=nx*accel*dt/(1+b.mass*5);b.vy-=ny*accel*dt/(1+b.mass*5)}}
+}
+function tick(t){if(!lastTime)lastTime=t;const dt=Math.min(.04,(t-lastTime)/1000);lastTime=t;if(!paused){simTime+=dt;physicsStep(dt);solveCircuit(dt);render()}requestAnimationFrame(tick)}
 window.addEventListener('keydown',e=>{if(e.key==='Delete'||e.key==='Backspace'){if(selected)removeItem(selected)}if(e.key==='Escape'){wireStart=null;meterMode=false;render()}if(e.key.toLowerCase()==='r'&&selected){const o=items.find(v=>v.id===selected);if(o){o.angle=(o.angle+90)%360;render()}}});
 window.addEventListener('resize',()=>{resize();if(selected)renderInspector(items.find(o=>o.id===selected))});
 resize();solveCircuit(0);requestAnimationFrame(tick);
