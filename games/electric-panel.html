@@ -125,7 +125,8 @@ function render(){
  if(pointer){const p=screenToWorld(pointer.x,pointer.y),hit=findPort(p);if(hit){ctx.beginPath();ctx.arc(hit.point.x,hit.point.y,9/view.scale,0,Math.PI*2);ctx.strokeStyle='#2878d0';ctx.lineWidth=1.5/view.scale;ctx.stroke()}}
 }
 function drawWire(w){
- const a=items.find(o=>o.id===w.a.item),b=items.find(o=>o.id===w.b.item);if(!a||!b)return;const p=portPos(a,w.a.index),q=portPos(b,w.b.index),sag=Math.min(70,distance(p,q)*.12);\n ctx.save();ctx.lineCap='round';ctx.strokeStyle='#fff';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.quadraticCurveTo((p.x+q.x)/2,(p.y+q.y)/2+sag,q.x,q.y);ctx.stroke();ctx.strokeStyle=w.current>.001?'#d85a45':'#2878d0';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.quadraticCurveTo((p.x+q.x)/2,(p.y+q.y)/2+sag,q.x,q.y);ctx.stroke();
+ const a=items.find(o=>o.id===w.a.item),b=items.find(o=>o.id===w.b.item);if(!a||!b)return;const p=portPos(a,w.a.index),q=portPos(b,w.b.index),sag=Math.min(70,distance(p,q)*.12);
+ ctx.save();ctx.lineCap='round';ctx.strokeStyle='#fff';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.quadraticCurveTo((p.x+q.x)/2,(p.y+q.y)/2+sag,q.x,q.y);ctx.stroke();ctx.strokeStyle=w.current>.001?'#d85a45':'#2878d0';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.quadraticCurveTo((p.x+q.x)/2,(p.y+q.y)/2+sag,q.x,q.y);ctx.stroke();
  if(w.current>.001){ctx.fillStyle='#d85a45';const t=(simTime*0.45)%1;ctx.beginPath();ctx.arc(p.x+(q.x-p.x)*t,p.y+(q.y-p.y)*t,2.4,0,Math.PI*2);ctx.fill()}ctx.restore();
 }
 function drawItem(o){
@@ -193,7 +194,9 @@ function solveCircuit(dt){
   if(ia!==undefined){A[ia][ia]+=g;if(ib!==undefined)A[ia][ib]-=g;else if(va!==undefined)B[ia]+=g*va}
   if(ib!==undefined){A[ib][ib]+=g;if(ia!==undefined)A[ib][ia]-=g;else if(vb!==undefined)B[ib]+=g*vb}
  }
- const values=N?gaussian(A,B):[],V=new Map(fixed);unknown.forEach((n,i)=>V.set(n,values[i]||0));\n for(const o of items)o.portVoltages=[V.get(key(o.id,0))||0,V.get(key(o.id,1))||0];\n for(const br of branches){const cur=((V.get(br.a)||0)-(V.get(br.b)||0))/br.r,pow=cur*cur*br.r;br.current=cur;br.power=pow;if(br.obj){br.obj.current=cur;br.obj.power=pow;br.obj.voltage=(V.get(br.a)||0)-(V.get(br.b)||0)}}
+ const values=N?gaussian(A,B):[],V=new Map(fixed);unknown.forEach((n,i)=>V.set(n,values[i]||0));
+ for(const o of items)o.portVoltages=[V.get(key(o.id,0))||0,V.get(key(o.id,1))||0];
+ for(const br of branches){const cur=((V.get(br.a)||0)-(V.get(br.b)||0))/br.r,pow=cur*cur*br.r;br.current=cur;br.power=pow;if(br.obj){br.obj.current=cur;br.obj.power=pow;br.obj.voltage=(V.get(br.a)||0)-(V.get(br.b)||0)}}
  for(const o of items){if(o.type==='battery'){const outgoing=branches.filter(b=>b.a===key(o.id,0)||b.b===key(o.id,0)).reduce((s,b)=>s+(b.a===key(o.id,0)?b.current:-b.current),0);o.current=Math.abs(outgoing);o.power=Math.abs(o.voltage*o.current);}}
  if(dt>0){
   for(const o of items){if(o.type==='battery'||o.type==='switch')continue;
