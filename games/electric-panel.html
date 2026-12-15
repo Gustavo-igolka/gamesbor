@@ -186,29 +186,56 @@ function metric(label,value){return '<div class="metric"><span>'+label+'</span><
 function removeItem(id){items=items.filter(o=>o.id!==id);wires=wires.filter(w=>w.a.item!==id&&w.b.item!==id);selected=null;wireStart=null;renderInspector(null);render();toast('Объект удалён.')}
 function gaussian(A,b){const n=b.length;for(let i=0;i<n;i++){let p=i;for(let r=i+1;r<n;r++)if(Math.abs(A[r][i])>Math.abs(A[p][i]))p=r;if(Math.abs(A[p][i])<1e-12)continue;[A[i],A[p]]=[A[p],A[i]];[b[i],b[p]]=[b[p],b[i]];const div=A[i][i];for(let c=i;c<n;c++)A[i][c]/=div;b[i]/=div;for(let r=0;r<n;r++){if(r===i)continue;const f=A[r][i];if(!f)continue;for(let c=i;c<n;c++)A[r][c]-=f*A[i][c];b[r]-=f*b[i]}}return b.map(v=>Number.isFinite(v)?v:0)}
 function solveCircuit(dt){
- const nodes=new Set(),fixed=new Map(),branches=[];
  const key=(id,port)=>id+':'+port;
+ const nodes=new Set(),branches=[],sources=items.filter(o=>o.type==='battery'&&!o.broken);
  for(const o of items){nodes.add(key(o.id,0));nodes.add(key(o.id,1));o.current=0;o.power=0;if(o.type!=='battery')o.voltage=0;o.portVoltages=[0,0]}
- const sources=items.filter(o=>o.type==='battery'&&!o.broken);
- for(const s of sources){fixed.set(key(s.id,0),0);fixed.set(key(s.id,1),Number(s.voltage))}
- for(const o of items){if(o.type==='battery')continue;let r=1e9;
+ for(const o of items){
+  if(o.type==='battery')continue;
+  let r=1e9;
   if(o.type==='resistor')r=o.broken?1e9:Math.max(.001,o.resistance*(1+Math.max(-.8,(o.temp-20)*.0004)));
   if(o.type==='lamp')r=o.broken?1e9:Math.max(.05,o.resistance*(1+Math.max(0,o.temp-20)*.0015));
   if(o.type==='switch')r=o.closed?.02:1e9;
   if(o.type==='fuse')r=o.blown?1e9:.05;
-  branches.push({a:key(o.id,0),b:key(o.id,1),r,obj:o});
+  branches.push({a:key(o.id,0),b:key(o.id,1),r,obj:o,kind:'component'});
  }
- for(const w of wires){branches.push({a:key(w.a.item,w.a.index),b:key(w.b.item,w.b.index),r:.025,obj:w})}
- const all=[...nodes],unknown=all.filter(n=>!fixed.has(n)),idx=new Map(unknown.map((n,i)=>[n,i])),N=unknown.length;
+ for(const w of wires)branches.push({a:key(w.a.item,w.a.index),b:key(w.b.item,w.b.index),r:.025,obj:w,kind:'wire'});
+ // A DC source is a Thevenin source: ideal EMF plus 0.1 ohm internal resistance.
+ // Norton equivalent keeps the circuit solvable without assigning every battery its own ground.
+ const sourceR=.1;
+ for(const s of sources)branches.push({a:key(s.id,0),b:key(s.id,1),r:sourceR,obj:s,kind:'battery-internal'});
+ const adjacency=new Map(),link=(a,b)=>{if(!adjacency.has(a))adjacency.set(a,[]);adjacency.get(a).push(b);if(!adjacency.has(b))adjacency.set(b,[]);adjacency.get(b).push(a)};
+ for(const br of branches)if(br.r<1e8)link(br.a,br.b);
+ const grounds=new Set(),visited=new Set();
+ for(const n of nodes){if(visited.has(n))continue;grounds.add(n);const q=[n];visited.add(n);while(q.length){const v=q.shift();for(const u of adjacency.get(v)||[])if(!visited.has(u)){visited.add(u);q.push(u)}}}
+ const unknown=[...nodes].filter(n=>!grounds.has(n)),idx=new Map(unknown.map((n,i)=>[n,i])),N=unknown.length;
  const A=Array.from({length:N},()=>Array(N).fill(0)),B=Array(N).fill(0);
- for(const br of branches){const g=1/Math.max(.0001,br.r),ia=idx.get(br.a),ib=idx.get(br.b),va=fixed.get(br.a),vb=fixed.get(br.b);
-  if(ia!==undefined){A[ia][ia]+=g;if(ib!==undefined)A[ia][ib]-=g;else if(va!==undefined)B[ia]+=g*va}
-  if(ib!==undefined){A[ib][ib]+=g;if(ia!==undefined)A[ib][ia]-=g;else if(vb!==undefined)B[ib]+=g*vb}
+ const addConductance=(a,b,g)=>{const ia=idx.get(a),ib=idx.get(b);if(ia!==undefined)A[ia][ia]+=g;if(ib!==undefined)A[ib][ib]+=g;if(ia!==undefined&&ib!==undefined){A[ia][ib]-=g;A[ib][ia]-=g}};
+ for(const br of branches){const g=1/Math.max(.0001,br.r);addConductance(br.a,br.b,g)}
+ for(const s of sources){
+  const current=s.voltage/sourceR,a=idx.get(key(s.id,0)),b=idx.get(key(s.id,1));
+  if(a!==undefined)B[a]-=current;
+  if(b!==undefined)B[b]+=current;
  }
- const values=N?gaussian(A,B):[],V=new Map(fixed);unknown.forEach((n,i)=>V.set(n,values[i]||0));
+ // Tiny numerical leakage prevents singular matrices in completely floating islands.
+ for(let i=0;i<N;i++)A[i][i]+=1e-10;
+ const values=N?gaussian(A,B):[],V=new Map();
+ for(const n of grounds)V.set(n,0);
+ unknown.forEach((n,i)=>V.set(n,values[i]||0));
  for(const o of items)o.portVoltages=[V.get(key(o.id,0))||0,V.get(key(o.id,1))||0];
- for(const br of branches){const cur=((V.get(br.a)||0)-(V.get(br.b)||0))/br.r,pow=cur*cur*br.r;br.current=cur;br.power=pow;if(br.obj){br.obj.current=cur;br.obj.power=pow;br.obj.voltage=(V.get(br.a)||0)-(V.get(br.b)||0)}}
- for(const o of items){if(o.type==='battery'){const outgoing=branches.filter(b=>b.a===key(o.id,1)||b.b===key(o.id,1)).reduce((s,b)=>s+(b.a===key(o.id,1)?b.current:-b.current),0);o.current=Math.abs(outgoing);o.power=Math.abs(o.voltage*o.current);}}
+ for(const br of branches){
+  const va=V.get(br.a)||0,vb=V.get(br.b)||0;
+  let cur=(va-vb)/br.r;
+  if(br.kind==='battery-internal')cur=0;
+  br.current=cur;br.power=cur*cur*br.r;
+  if(br.kind==='component'){br.obj.current=cur;br.obj.power=br.power;br.obj.voltage=va-vb}
+  if(br.kind==='wire'){br.obj.current=cur;br.obj.power=br.power}
+ }
+ for(const s of sources){
+  const terminalV=(V.get(key(s.id,1))||0)-(V.get(key(s.id,0))||0);
+  s.current=Math.abs((s.voltage-terminalV)/sourceR);
+  s.power=Math.abs(terminalV*s.current);
+  s.terminalVoltage=terminalV;
+ }
  if(dt>0){
   for(const o of items){if(o.type==='battery'||o.type==='switch')continue;
    const capacity=o.type==='lamp'?.18:o.type==='fuse'?.35:7;
@@ -219,16 +246,20 @@ function solveCircuit(dt){
    if(o.type==='lamp'&&o.temp>420)o.broken=true;
    if(o.type==='fuse'&&!o.blown&&o.temp>185){o.blown=true;toast('Предохранитель перегорел из-за перегрева.')}
   }
-  energy+=branches.reduce((s,b)=>s+b.power,0)*dt;
+  // Energy is useful energy dissipated in loads, not the numerical loss in wires or source internals.
+  energy+=items.filter(o=>['resistor','lamp','fuse','switch'].includes(o.type)).reduce((sum,o)=>sum+Math.max(0,o.power),0)*dt;
  }
  const source=sources[0],maxV=source?Math.abs(source.voltage):0,totalCurrent=source?source.current:0,totalPower=source?source.power:0;
- const adjacency=new Map();const link=(a,b)=>{if(!adjacency.has(a))adjacency.set(a,[]);adjacency.get(a).push(b)};
- for(const br of branches){if(br.r<1e8){link(br.a,br.b);link(br.b,br.a)}}
- let complete=false;if(source){const start=key(source.id,1),goal=key(source.id,0),queue=[start],seen=new Set(queue);while(queue.length){const n=queue.shift();if(n===goal){complete=true;break}for(const next of adjacency.get(n)||[])if(!seen.has(next)){seen.add(next);queue.push(next)}}}
+ let complete=false;
+ if(source){
+  const start=key(source.id,1),goal=key(source.id,0),q=[start],seen=new Set(q);
+  while(q.length){const n=q.shift();if(n===goal){complete=true;break}
+   for(const br of branches){if(br.kind==='battery-internal'||br.r>=1e8)continue;const next=br.a===n?br.b:br.b===n?br.a:null;if(next&&!seen.has(next)){seen.add(next);q.push(next)}}
+  }
+ }
  $('bottomNote').textContent=!source?'Добавь источник постоянного напряжения':complete?(totalCurrent>0.0001?'Цепь замкнута · ток течёт':'Цепь замкнута · проверь напряжение и параметры'):'Нет замкнутого контура · проверь провода и выключатель';
  $('voltageOut').innerHTML=format(maxV,2)+' <small>В</small>';$('currentOut').innerHTML=format(totalCurrent,3)+' <small>А</small>';$('powerOut').innerHTML=format(totalPower,2)+' <small>Вт</small>';$('energyOut').innerHTML=format(energy,3)+' <small>Дж</small>';
  const hottest=items.reduce((m,o)=>Math.max(m,o.temp),ambient);$('tempOut').innerHTML=format(hottest,1)+' <small>°C</small>';
- 
 }
 function connect(a,b){if(a.item===b.item&&a.index===b.index)return;if(wires.some(w=>(w.a.item===a.item&&w.a.index===a.index&&w.b.item===b.item&&w.b.index===b.index)||(w.b.item===a.item&&w.b.index===a.index&&w.a.item===b.item&&w.a.index===b.index))){toast('Эти контакты уже соединены.');return}const oa=items.find(o=>o.id===a.item),ob=items.find(o=>o.id===b.item),pa=portPos(oa,a.index),pb=portPos(ob,b.index);wires.push({id:nextId++,a:{item:a.item,index:a.index},b:{item:b.item,index:b.index},current:0,restLength:distance(pa,pb)+24});wireStart=null;solveCircuit(0);render();toast('Провод подключён.')}
 function pointerDown(e){const r=canvas.getBoundingClientRect(),sx=e.clientX-r.left,sy=e.clientY-r.top,p=screenToWorld(sx,sy);pointer={x:sx,y:sy};
