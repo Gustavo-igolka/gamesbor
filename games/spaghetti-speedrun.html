@@ -257,15 +257,19 @@ function doStuff(){
  vx=vx+bx;
  if(onG==1){ bx=bx*0.9; }else{ bx=bx*0.98; }
  if(Math.abs(bx)<0.1){ bx=0; }
- if(K.Space&&!spPrev){ jb=6; }
- if(jb>0){ jb=jb-1; }
- if(onG==1){ jh=0; }
- if(onG==1){ ct=6; }else{ if(ct>0){ ct=ct-1; } }
+ // Улучшенное управление прыжком: буфер ввода и время койота.
+ // 9 кадров буфера (~150 мс), 7 кадров после схода с края (~117 мс).
+ if(K.Space&&!spPrev){ jb=9; }
+ if(onG==1){ jh=0; ct=7; }
  if(jb>0&&(onG==1||ct>0)&&(crouch==0||sl>0)){
   if(crouch==1&&zz(x,y-16,w,36)<0){ crouch=0; y=y-16; h=36; }
   if(sl>0&&q!=0){ bx=bx+q*5; }
   if(rd>=1000){ bx=bx+(MP[rd-1000][0]-PMX[rd-1000])*1.5; }
   vy=-10.5; onG=0; jb=0; ct=0; jh=0; sl=0;
+ }else{
+  // Неиспользованные кадры постепенно истекают после проверки возможности прыжка.
+  if(jb>0){ jb=jb-1; }
+  if(onG==0&&ct>0){ ct=ct-1; }
  }
  if(K.Space&&jh<120&&onG==0){ vy=vy+0.25; jh=jh+1; }else{ vy=vy+0.5; }
  spPrev=K.Space?1:0;
