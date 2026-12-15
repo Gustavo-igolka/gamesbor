@@ -91,7 +91,7 @@ const defs={
  switch:{name:'Выключатель',w:88,h:54,ports:[[-44,0],[44,0]],color:'#2878d0'},
  fuse:{name:'Предохранитель',w:88,h:54,ports:[[-44,0],[44,0]],color:'#d65b5b'}
 };
-let items=[],wires=[],selected=null,wireStart=null,nextId=1,paused=false,energy=0,lastTime=0,simTime=0;
+let items=[],wires=[],selected=null,selectedWire=null,wireStart=null,nextId=1,paused=false,energy=0,lastTime=0,simTime=0;
 let view={x:0,y:0,scale:1},pointer=null,drag=null,pan=null,meterMode=false;
 const ambient=20;
 function makeItem(type,x,y,extra){
@@ -112,7 +112,15 @@ function portPos(o,i){const d=defs[o.type],p=d.ports[i],a=o.angle*Math.PI/180;re
 function distance(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
 function findPort(p){let best=null,bd=15/view.scale;for(const o of items){for(let i=0;i<2;i++){const q=portPos(o,i),d=distance(p,q);if(d<bd){bd=d;best={item:o.id,index:i,point:q}}}}return best}
 function findItem(p){for(let i=items.length-1;i>=0;i--){const o=items[i],d=defs[o.type];const dx=p.x-o.x,dy=p.y-o.y,a=-o.angle*Math.PI/180,lx=dx*Math.cos(a)-dy*Math.sin(a),ly=dx*Math.sin(a)+dy*Math.cos(a);if(Math.abs(lx)<d.w/2&&Math.abs(ly)<d.h/2)return o}return null}
-function select(id){selected=id;const o=items.find(v=>v.id===id);renderInspector(o);$('inspector').classList.toggle('open',window.innerWidth<=620&&!!o);render()}
+function select(id){selected=id;selectedWire=null;const o=items.find(v=>v.id===id);renderInspector(o);$('inspector').classList.toggle('open',window.innerWidth<=620&&!!o);render()}
+function selectWire(id){selected=null;selectedWire=id;const w=wires.find(v=>v.id===id);$('inspectorTitle').textContent='Провод';
+ const a=w&&items.find(o=>o.id===w.a.item),b=w&&items.find(o=>o.id===w.b.item);
+ $('inspectorContent').className='';
+ $('inspectorContent').innerHTML='<div class="pill">Соединение</div>'+metric('Первый контакт',a?defs[a.type].name+' · '+(w.a.index===0?'1':'2'):'—')+metric('Второй контакт',b?defs[b.type].name+' · '+(w.b.index===0?'1':'2'):'—')+'<div style="margin-top:18px"><button class="btn danger" id="deleteWireBtn" style="width:100%">Удалить провод</button></div><small style="display:block;color:#9aa4b0;margin-top:8px;font-size:9px">Можно также нажать Delete или Backspace.</small>';
+ $('deleteWireBtn').onclick=()=>removeWire(id);$('inspector').classList.toggle('open',window.innerWidth<=620);render();
+}
+function findWire(p){let best=null,bestD=9/view.scale;for(const w of wires){const a=items.find(o=>o.id===w.a.item),b=items.find(o=>o.id===w.b.item);if(!a||!b)continue;const p1=portPos(a,w.a.index),p2=portPos(b,w.b.index),dx=p2.x-p1.x,dy=p2.y-p1.y,len2=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((p.x-p1.x)*dx+(p.y-p1.y)*dy)/len2)),q={x:p1.x+t*dx,y:p1.y+t*dy},d=distance(p,q);if(d<bestD){bestD=d;best=w}}return best}
+function removeWire(id){wires=wires.filter(w=>w.id!==id);selectedWire=null;renderInspector(null);solveCircuit(0);render();toast('Провод удалён.');}
 function render(){
  const w=wrap.clientWidth,h=wrap.clientHeight;ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);const dpr=Math.min(devicePixelRatio||1,2);ctx.setTransform(dpr*view.scale,0,0,dpr*view.scale,dpr*view.x,dpr*view.y);
  // Pure white working field; only subtle technical guide dots.
@@ -126,7 +134,7 @@ function render(){
 }
 function drawWire(w){
  const a=items.find(o=>o.id===w.a.item),b=items.find(o=>o.id===w.b.item);if(!a||!b)return;const p=portPos(a,w.a.index),q=portPos(b,w.b.index),sag=0;
- ctx.save();ctx.lineCap='round';ctx.strokeStyle='#fff';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.quadraticCurveTo((p.x+q.x)/2,(p.y+q.y)/2+sag,q.x,q.y);ctx.stroke();ctx.strokeStyle=w.current>.001?'#d85a45':'#2878d0';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.quadraticCurveTo((p.x+q.x)/2,(p.y+q.y)/2+sag,q.x,q.y);ctx.stroke();
+ ctx.save();ctx.lineCap='round';ctx.strokeStyle=w.id===selectedWire?'#f2b84b':'#fff';ctx.lineWidth=w.id===selectedWire?10:7;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.quadraticCurveTo((p.x+q.x)/2,(p.y+q.y)/2+sag,q.x,q.y);ctx.stroke();ctx.strokeStyle=w.id===selectedWire?'#e09a19':(w.current>.001?'#d85a45':'#2878d0');ctx.lineWidth=w.id===selectedWire?4:2.5;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.quadraticCurveTo((p.x+q.x)/2,(p.y+q.y)/2+sag,q.x,q.y);ctx.stroke();
  if(w.current>.001){ctx.fillStyle='#d85a45';const t=(simTime*0.45)%1;ctx.beginPath();ctx.arc(p.x+(q.x-p.x)*t,p.y+(q.y-p.y)*t,2.4,0,Math.PI*2);ctx.fill()}ctx.restore();
 }
 function drawItem(o){
@@ -315,7 +323,7 @@ function physicsStep(dt){
  for(const w of wires){const a=items.find(o=>o.id===w.a.item),b=items.find(o=>o.id===w.b.item);if(!a||!b)continue;const p=portPos(a,w.a.index),q=portPos(b,w.b.index),dx=q.x-p.x,dy=q.y-p.y,len=Math.hypot(dx,dy)||1;w.restLength=w.restLength||len+24;if(len>w.restLength){const accel=Math.min(180,(len-w.restLength)*1.7),nx=dx/len,ny=dy/len;a.vx+=nx*accel*dt/(1+a.mass*5);a.vy+=ny*accel*dt/(1+a.mass*5);b.vx-=nx*accel*dt/(1+b.mass*5);b.vy-=ny*accel*dt/(1+b.mass*5)}}
 }
 function tick(t){if(!lastTime)lastTime=t;const dt=Math.min(.04,(t-lastTime)/1000);lastTime=t;if(!paused){simTime+=dt;solveCircuit(dt);render()}requestAnimationFrame(tick)}
-window.addEventListener('keydown',e=>{const target=e.target;const editing=target&&(target.tagName==='INPUT'||target.tagName==='TEXTAREA'||target.tagName==='SELECT'||target.isContentEditable);if((e.key==='Delete'||e.key==='Backspace')&&!editing){if(selected)removeItem(selected)}if(e.key==='Escape'){wireStart=null;meterMode=false;render()}if(e.key.toLowerCase()==='r'&&selected){const o=items.find(v=>v.id===selected);if(o){o.angle=(o.angle+90)%360;render()}}});
+window.addEventListener('keydown',e=>{const target=e.target;const editing=target&&(target.tagName==='INPUT'||target.tagName==='TEXTAREA'||target.tagName==='SELECT'||target.isContentEditable);if((e.key==='Delete'||e.key==='Backspace')&&!editing){if(selected)removeItem(selected);else if(selectedWire!==null)removeWire(selectedWire)}if(e.key==='Escape'){wireStart=null;meterMode=false;render()}if(e.key.toLowerCase()==='r'&&selected){const o=items.find(v=>v.id===selected);if(o){o.angle=(o.angle+90)%360;render()}}});
 window.addEventListener('resize',()=>{resize();if(selected)renderInspector(items.find(o=>o.id===selected))});
 resize();solveCircuit(0);requestAnimationFrame(tick);
 })();
