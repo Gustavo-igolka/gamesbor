@@ -17,8 +17,8 @@
         function spawnWave() {
             const set = DIFFICULTY_SETTINGS[currentDifficulty];
             const infiniteMultiplier = currentDifficulty === 'INFINITE' ? Math.pow(1.15, wave) : 1;
-            const isBossWave = wave > 0 && wave % 10 === 0;
-            const count = isBossWave ? 1 : (6 + wave * 3);
+            const isBossWave = wave > 0 && wave % (gameMode === 'BOSS_RUSH' ? 5 : 10) === 0;
+            const count = isBossWave ? 1 : Math.ceil((6 + wave * 3) * (gameMode === 'RUSH' ? 1.5 : 1));
             waveSpawningDone = false;
             if (count === 0) waveSpawningDone = true;
 
@@ -69,7 +69,7 @@
                     else if (type === 'boss') { e.hp *= 15; e.speed = 0.01 * cellSize; e.size = cellSize * 0.7; e.reward *= 10; }
 
                     e.maxHp = e.hp; enemies.push(e);
-                }, i * 750);
+                }, i * (gameMode === 'RUSH' ? 420 : 750));
             }
         }
 
