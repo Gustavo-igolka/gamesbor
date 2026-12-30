@@ -212,10 +212,35 @@
         let enemies = []; let towers = []; let projectiles = [];
         let particles = []; let allies = []; let damagePopups = [];
 
-        const path = [
+        let path = [
             {x: 1, y: 0}, {x: 1, y: 3}, {x: 8, y: 3}, {x: 8, y: 6},
             {x: 2, y: 6}, {x: 2, y: 10}, {x: 7, y: 10}, {x: 7, y: 14}
         ];
+
+        const MAPS = {
+            frontier: { name: 'Фронтир Фаэрга', path: path },
+            switchback: { name: 'Перекрёсток', path: [
+                {x:0,y:1},{x:4,y:1},{x:4,y:4},{x:9,y:4},{x:9,y:8},{x:1,y:8},{x:1,y:12},{x:7,y:12},{x:7,y:14}
+            ]},
+            spiral: { name: 'Спиральный узел', path: [
+                {x:8,y:0},{x:8,y:2},{x:2,y:2},{x:2,y:5},{x:7,y:5},{x:7,y:8},{x:1,y:8},{x:1,y:12},{x:8,y:12},{x:8,y:14}
+            ]}
+        };
+        let selectedMapId = 'frontier';
+        let gameMode = 'STANDARD';
+        function selectMap(id) {
+            if (!MAPS[id]) return;
+            selectedMapId = id;
+            path = MAPS[id].path.map(p => ({x:p.x,y:p.y}));
+            document.querySelectorAll('[data-map]').forEach(el => el.classList.toggle('ring-2', el.dataset.map === id));
+            document.querySelectorAll('[data-map]').forEach(el => el.classList.toggle('ring-cyan-400', el.dataset.map === id));
+        }
+        function selectMode(id) {
+            if (!['STANDARD','RUSH','BOSS_RUSH'].includes(id)) return;
+            gameMode = id;
+            document.querySelectorAll('[data-mode]').forEach(el => el.classList.toggle('ring-2', el.dataset.mode === id));
+            document.querySelectorAll('[data-mode]').forEach(el => el.classList.toggle('ring-fuchsia-400', el.dataset.mode === id));
+        }
 
         let selectedInventory = ['basic', 'fast', 'mercenary', 'sniper'];
         const builtTowerTypes = new Set();
