@@ -190,6 +190,8 @@
                     if (t.type === 'boost' || t.type === 'farm') return;
                     const isBoosted = boosterTowers.some(b => Math.sqrt((b.x - t.x)**2 + (b.y - t.y)**2) < b.range * cellSize);
                     const damageMultiplier = isBoosted ? 1.3 : 1.0;
+                    const isJammed = enemies.some(e => e.jammer && Math.hypot(e.x - t.x, e.y - t.y) < cellSize * 1.15);
+                    if (isJammed) { t.cooldown = Math.max(t.cooldown, 3); return; }
 
                     if (t.type === 'mg') {
                         const hasTargetNow = enemies.some(e => Math.sqrt((e.x-t.x)**2 + (e.y-t.y)**2) < t.range*cellSize);
