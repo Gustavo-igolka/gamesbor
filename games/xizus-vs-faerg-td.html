@@ -183,6 +183,21 @@
             </button>
         </div>
 
+        <div class="w-full max-w-xl mb-4">
+            <div class="text-[10px] text-cyan-300 font-black uppercase tracking-widest mb-2">КАРТА ОПЕРАЦИИ</div>
+            <div class="grid grid-cols-3 gap-2">
+                <button data-map="frontier" onclick="selectMap('frontier')" class="ring-2 ring-cyan-400 p-2 rounded-lg bg-cyan-950/40 border border-cyan-500/30 text-[10px] font-bold text-white">ФРОНТИР</button>
+                <button data-map="switchback" onclick="selectMap('switchback')" class="p-2 rounded-lg bg-slate-900 border border-slate-700 text-[10px] font-bold text-white">ПЕРЕКРЁСТОК</button>
+                <button data-map="spiral" onclick="selectMap('spiral')" class="p-2 rounded-lg bg-slate-900 border border-slate-700 text-[10px] font-bold text-white">СПИРАЛЬ</button>
+            </div>
+            <div class="text-[10px] text-fuchsia-300 font-black uppercase tracking-widest mt-3 mb-2">РЕЖИМ ОПЕРАЦИИ</div>
+            <div class="grid grid-cols-3 gap-2">
+                <button data-mode="STANDARD" onclick="selectMode('STANDARD')" class="ring-2 ring-fuchsia-400 p-2 rounded-lg bg-fuchsia-950/30 border border-fuchsia-500/30 text-[10px] font-bold text-white">ОБЫЧНЫЙ</button>
+                <button data-mode="RUSH" onclick="selectMode('RUSH')" class="p-2 rounded-lg bg-slate-900 border border-slate-700 text-[10px] font-bold text-white">НАТИСК</button>
+                <button data-mode="BOSS_RUSH" onclick="selectMode('BOSS_RUSH')" class="p-2 rounded-lg bg-slate-900 border border-slate-700 text-[10px] font-bold text-white">ОХОТА НА БОССОВ</button>
+            </div>
+        </div>
+
         <button onclick="showScreen('main-menu')" class="px-8 py-2.5 border border-slate-700 hover:bg-slate-900 text-slate-300 rounded font-bold text-xs uppercase tracking-widest transition-colors">ВЕРНУТЬСЯ НА БАЗУ</button>
     </div>
 
@@ -209,30 +224,132 @@
     </div>
 
     <div id="help-screen" class="absolute inset-0 z-40 hidden flex-col items-center justify-center p-4 bg-slate-950/98 neo-blur">
-        <div class="w-full max-w-xl text-left bg-slate-900/60 border border-slate-800 p-5 rounded-xl flex flex-col max-h-[85vh]">
-            <h2 class="text-xl font-black text-white italic mb-3 shrink-0">ИНСТРУКТАЖ И СИСТЕМЫ</h2>
-
-            <div class="flex-grow min-height-0 overflow-y-auto space-y-3 pr-1 text-[11px] text-slate-300 leading-relaxed">
-                <div>
-                    <h3 class="text-cyan-400 font-bold uppercase mb-0.5">СУТЬ ОПЕРАЦИИ</h3>
-                    <p>Защищайте сектор, размещая оборонительные башни вне дороги. Не допускайте прорыва штурмовых единиц Xizus к ядру базы.</p>
-                </div>
-                <div>
-                    <h3 class="text-cyan-400 font-bold uppercase mb-0.5">СИСТЕМА ИНВЕНТАРЯ</h3>
-                    <p>Перед боем нажмите кнопку <span class="text-cyan-300 font-bold">Инвентарь</span> вверху экрана, чтобы выбрать 4 активные башни для миссии.</p>
-                </div>
-                <div>
-                    <h3 class="text-yellow-400 font-bold uppercase mb-0.5">ОСОБЫЕ ТУРРЕЛИ</h3>
-                    <p>
-                        <span class="text-cyan-300 font-bold">Крио-Луч:</span> Замораживает и замедляет врагов на 55%.<br>
-                        <span class="text-pink-500 font-bold">Плазма (Мортира):</span> Медленный, но огромный урон по площади.<br>
-                        <span class="text-red-500 font-bold">Снайпер (Рельсотрон):</span> Дальнобойное орудие, бьющее строго по приоритетным целям.<br>
-                        <span class="text-yellow-400 font-bold">Усилитель (Бустер):</span> Повышает урон соседних башен на +30%.
-                    </p>
-                </div>
+        <div class="w-full max-w-2xl text-left bg-slate-900/70 border border-cyan-900/60 p-4 md:p-5 rounded-xl flex flex-col max-h-[88vh]">
+            <div class="shrink-0 mb-3">
+                <div class="text-[9px] text-cyan-400 font-black uppercase tracking-[0.25em]">FAERG SYSTEMS // ВНУТРЕННИЙ АРХИВ</div>
+                <h2 class="text-xl md:text-2xl font-black text-white italic">СПРАВОЧНИК ОПЕРАЦИИ</h2>
+                <p class="text-[10px] text-slate-400 mt-1">Тактические сведения, классификация угроз и рассекреченные записи персонала.</p>
             </div>
 
-            <button onclick="showScreen('main-menu')" class="mt-4 w-full py-2.5 bg-slate-800 hover:bg-slate-700 text-white font-bold rounded uppercase tracking-wider text-xs shrink-0">Вернуться</button>
+            <div class="flex-grow min-h-0 overflow-y-auto space-y-3 pr-1 text-[11px] text-slate-300 leading-relaxed">
+                <section class="bg-slate-950/60 border border-cyan-500/25 rounded-lg p-3">
+                    <h3 class="text-cyan-300 font-black uppercase tracking-wider mb-2">01 // Что происходит</h3>
+                    <p class="mb-2">Квантовые маршруты связывают автономные кибернетические миры. После аварии общего коммуникационного протокола связь между секторами оборвалась, а на маршрутах появились вооружённые штурмовые единицы.</p>
+                    <p class="mb-2"><b class="text-cyan-300">Xizus Industries</b> развивает и расширяет сеть кибернетических миров. <b class="text-yellow-300">Faerg Systems</b> удерживает независимые сектора и защищает их энергетические ядра. Каждая сторона обвиняет другую в саботаже протокола.</p>
+                    <p>Вы управляете обороной сектора Faerg. Враги движутся по отмеченному маршруту к ядру. Размещайте башни рядом с дорогой, уничтожайте наступающие волны и не позволяйте противнику исчерпать запас целостности базы.</p>
+                    <p class="mt-2 text-slate-400">Кредиты тратятся на строительство. Башни нельзя ставить на дорогу. Кнопка «Инвентарь» позволяет выбрать до четырёх доступных типов башен для текущей операции. Фермы приносят кредиты в начале волн.</p>
+                </section>
+
+                <section class="bg-slate-950/60 border border-fuchsia-500/25 rounded-lg p-3">
+                    <h3 class="text-fuchsia-300 font-black uppercase tracking-wider mb-2">02 // Режимы игры</h3>
+                    <div class="space-y-2">
+                        <div><b class="text-white">Обычный</b><p>Базовый темп операции. Стандартные волны, а босс появляется на каждой десятой волне.</p></div>
+                        <div><b class="text-white">Натиск</b><p>В каждой волне примерно в полтора раза больше противников. Подкрепления прибывают чаще — интервал появления сокращён.</p></div>
+                        <div><b class="text-white">Охота на боссов</b><p>Босс-волны происходят каждые пять волн вместо десяти. Между ними всё ещё встречаются обычные штурмовые единицы.</p></div>
+                    </div>
+                    <div class="border-t border-slate-800 mt-3 pt-3">
+                        <div class="font-bold text-slate-200 mb-1">Уровни сложности</div>
+                        <ul class="list-disc pl-4 space-y-1">
+                            <li><b class="text-emerald-300">Легко:</b> враги слабее, больше стартовых кредитов и жизней.</li>
+                            <li><b class="text-cyan-300">Нормально:</b> стандартные параметры операции.</li>
+                            <li><b class="text-red-300">Сложно:</b> враги прочнее, меньше стартовых кредитов и жизней; награда кристаллами выше.</li>
+                            <li><b class="text-purple-300">Бездна:</b> одна жизнь и бесконечные волны с растущей силой противника.</li>
+                        </ul>
+                    </div>
+                    <div class="border-t border-slate-800 mt-3 pt-3">
+                        <div class="font-bold text-slate-200 mb-1">Карты</div>
+                        <p><b class="text-white">Фронтир Фаэрга</b> — базовый маршрут с несколькими поворотами. <b class="text-white">Перекрёсток</b> — длинный зигзагообразный путь. <b class="text-white">Спиральный узел</b> — маршрут с чередующимися разворотами вокруг центральной зоны.</p>
+                    </div>
+                </section>
+
+                <section class="bg-slate-950/60 border border-blue-500/25 rounded-lg p-3">
+                    <h3 class="text-blue-300 font-black uppercase tracking-wider mb-2">03 // Башни</h3>
+                    <p class="text-slate-400 mb-2">Стоимость указана в кредитах. Дальность — радиус атаки в клетках. Описание отражает назначение башни в бою.</p>
+                    <div class="space-y-2">
+                        <div><b class="text-cyan-300">Пульсар — 75</b><p>Универсальная одиночная башня. Надёжный базовый урон.</p></div>
+                        <div><b class="text-green-300">Лазер — 200</b><p>Быстрая стрельба с небольшим уроном за попадание.</p></div>
+                        <div><b class="text-violet-300">Тесла — 250</b><p>Энергетическая цепная атака, поражающая до трёх целей.</p></div>
+                        <div><b class="text-yellow-300">Наёмник — 350</b><p>Вызывает союзного бойца на маршрут. Боец задерживает врагов и наносит им контактный урон.</p></div>
+                        <div><b class="text-orange-300">Огнемёт — 300</b><p>Поражает всех врагов в радиусе. Чем дольше ведёт огонь, тем выше его текущий урон.</p></div>
+                        <div><b class="text-cyan-200">Крио-луч — 150</b><p>Замедляет выбранную цель. Эффект снижает скорость передвижения примерно на 55%.</p></div>
+                        <div><b class="text-pink-300">Плазма — 420</b><p>Медленная мортира. Снаряд наносит большой взрывной урон по области.</p></div>
+                        <div><b class="text-yellow-200">Бустер — 280</b><p>Не атакует. Увеличивает урон башен в своём радиусе на 30%.</p></div>
+                        <div><b class="text-red-300">Снайпер — 480</b><p>Дальнобойная башня с высоким разовым уроном. Приоритет целей: медик, босс, танк, затем наиболее живучий противник.</p></div>
+                        <div><b class="text-green-300">Ферма — 250</b><p>Не атакует. Даёт 60 кредитов за каждую новую волну.</p></div>
+                        <div><b class="text-orange-300">Пулемёт — 320</b><p>Стреляет по противнику с наименьшим запасом здоровья. Во время непрерывной стрельбы разгоняется, а без цели постепенно остывает.</p></div>
+                        <div><b class="text-lime-300">Токсичный распылитель — 390</b><p>Накладывает яд на цель. Яд наносит периодический урон в течение трёх секунд.</p></div>
+                        <div><b class="text-cyan-200">Крио-мина — 360</b><p>Взрывает группу противников вокруг выбранной цели и ненадолго замедляет задетых врагов.</p></div>
+                        <div><b class="text-violet-300">Импульсные ворота — 440</b><p>Цепной импульс поражает до пяти целей в радиусе.</p></div>
+                        <div><b class="text-rose-300">Дальнобой — 620</b><p>Улучшенная дальнобойная пушка с увеличенной дистанцией и мощным точечным выстрелом.</p></div>
+                        <div><b class="text-purple-300">Дуговой разряд — 510</b><p>Энергетическая цепная атака, которая может задеть до четырёх врагов.</p></div>
+                        <div><b class="text-orange-300">Инферно — 540</b><p>Огненная башня с постоянным уроном по всем противникам в зоне поражения.</p></div>
+                        <div><b class="text-fuchsia-300">Осадная пушка — 690</b><p>Тяжёлая артиллерия. Медленно выпускает снаряд, наносящий мощный урон по области.</p></div>
+                        <div><b class="text-sky-300">Разведчик — 125</b><p>Недорогая башня с хорошей дальностью. Подходит для ранней обороны.</p></div>
+                        <div><b class="text-orange-200">Барраж — 470</b><p>Очередная башня. Постепенно разгоняет скорострельность, пока ведёт огонь.</p></div>
+                        <div><b class="text-yellow-200">Ретранслятор — 390</b><p>Усилитель с увеличенной зоной поддержки. Повышает урон союзных башен поблизости.</p></div>
+                        <div><b class="text-amber-200">Ангар дронов — 560</b><p>Периодически выпускает быстрые союзные отряды перехвата на маршрут.</p></div>
+                    </div>
+                </section>
+
+                <section class="bg-slate-950/60 border border-red-500/25 rounded-lg p-3">
+                    <h3 class="text-red-300 font-black uppercase tracking-wider mb-2">04 // Враги</h3>
+                    <div class="space-y-2">
+                        <div><b class="text-red-300">Дрон</b><p>Стандартная штурмовая единица. Средние скорость и запас здоровья.</p></div>
+                        <div><b class="text-slate-200">Бронемашина</b><p>Быстрее стандартного дрона, но менее живучая.</p></div>
+                        <div><b class="text-slate-300">Танк</b><p>Медленный и крупный противник с большим запасом здоровья. При прорыве отнимает три единицы целостности.</p></div>
+                        <div><b class="text-green-300">Медик</b><p>Периодически восстанавливает здоровье ближайшим союзным врагам.</p></div>
+                        <div><b class="text-orange-300">Бегун</b><p>Очень быстрый, но хрупкий противник. Сложнее удержать его на длинных участках маршрута.</p></div>
+                        <div><b class="text-violet-300">Глушитель</b><p>Тяжёлая единица радиоэлектронной борьбы. Пока находится рядом с башней, мешает ей стрелять и сбрасывает её цикл атаки.</p></div>
+                        <div><b class="text-red-400">Босс</b><p>Крупная и крайне живучая цель. При прорыве отнимает десять единиц целостности. При попадании по боссу некоторые обычные снаряды могут вызвать появление дрона сопровождения.</p></div>
+                    </div>
+                </section>
+
+                <section class="bg-slate-950/60 border border-lime-500/25 rounded-lg p-3">
+                    <h3 class="text-lime-300 font-black uppercase tracking-wider mb-2">05 // Семейства</h3>
+                    <p class="mb-2">Семейство показывает основную специализацию башни. Оно помогает собрать состав обороны, но не заменяет описание конкретной башни.</p>
+                    <div class="space-y-1.5">
+                        <p><b class="text-cyan-300">Прямые:</b> точечная стрельба по отдельным целям и универсальная оборона.</p>
+                        <p><b class="text-violet-300">Энергетические:</b> электрические разряды и цепное поражение нескольких врагов.</p>
+                        <p><b class="text-yellow-300">Спавнеры:</b> создают союзных бойцов, которые взаимодействуют с противниками непосредственно на маршруте.</p>
+                        <p><b class="text-orange-300">Огненные:</b> постоянный урон по нескольким целям в зоне поражения.</p>
+                        <p><b class="text-cyan-200">Ледяные:</b> замедление и контроль продвижения врагов.</p>
+                        <p><b class="text-pink-300">Взрывные:</b> мощный разовый урон по области.</p>
+                        <p><b class="text-yellow-200">Поддержка:</b> усиливает боевые башни поблизости.</p>
+                        <p><b class="text-green-300">Экономические:</b> увеличивает доход и помогает финансировать оборону.</p>
+                        <p><b class="text-lime-300">Ядовитые:</b> накладывает длительный периодический урон.</p>
+                        <p><b class="text-violet-200">Оборотные:</b> распределяет импульсный урон между несколькими целями.</p>
+                    </div>
+                </section>
+
+                <section class="bg-slate-950/60 border border-amber-500/25 rounded-lg p-3">
+                    <h3 class="text-amber-300 font-black uppercase tracking-wider mb-2">06 // Записи сотрудников</h3>
+                    <p class="text-slate-400 mb-3">Фрагменты внутренней переписки и полевых заметок Faerg Systems. Часть материалов восстановлена из повреждённых журналов после потери связи.</p>
+                    <div class="space-y-3">
+                        <article class="border-l-2 border-cyan-500 pl-3">
+                            <div class="text-[9px] text-cyan-400 font-bold uppercase">Инженер обороны // Запись 014</div>
+                            <p class="italic text-slate-200">«Не ставьте пульсары вплотную друг к другу только потому, что они дешёвые. Перекрытие зон полезно, но один бустер в правильной точке иногда делает больше, чем ещё три ствола».</p>
+                        </article>
+                        <article class="border-l-2 border-red-500 pl-3">
+                            <div class="text-[9px] text-red-400 font-bold uppercase">Офицер наблюдения // Запись 027</div>
+                            <p class="italic text-slate-200">«Бронемашины идут быстрее, чем кажется по телеметрии. Если линия огня рассчитана только на медленные цели, они проскочат. Оставьте дальнобойную башню на длинном прямом участке».</p>
+                        </article>
+                        <article class="border-l-2 border-violet-500 pl-3">
+                            <div class="text-[9px] text-violet-400 font-bold uppercase">Специалист РЭБ // Запись 041</div>
+                            <p class="italic text-slate-200">«Глушитель не обязан уничтожать турель. Ему достаточно подойти близко и сорвать синхронизацию. Не допускайте, чтобы он добрался до центра плотной обороны».</p>
+                        </article>
+                        <article class="border-l-2 border-yellow-500 pl-3">
+                            <div class="text-[9px] text-yellow-400 font-bold uppercase">Экономист сектора // Запись 052</div>
+                            <p class="italic text-slate-200">«Ферма не спасёт сектор сама по себе. Но если пережить первые волны, дополнительный доход позволит перейти от дешёвой линии к полноценной системе поддержки».</p>
+                        </article>
+                        <article class="border-l-2 border-amber-500 pl-3">
+                            <div class="text-[9px] text-amber-400 font-bold uppercase">Директор проекта // Запись 063 // Фрагмент</div>
+                            <p class="italic text-slate-200">«В отчёте Xizus написано, что Faerg первой нарушила протокол. В нашем журнале — обратное. Пока не восстановим исходный пакет связи, мы даже не знаем, кто запустил аварию. Знаем только, что кто-то продолжает отправлять сюда машины».</p>
+                        </article>
+                    </div>
+                </section>
+            </div>
+
+            <button onclick="showScreen('main-menu')" class="mt-3 w-full py-2.5 bg-slate-800 hover:bg-slate-700 text-white font-bold rounded uppercase tracking-wider text-xs shrink-0">Вернуться</button>
         </div>
     </div>
 
@@ -294,1091 +411,10 @@
         </div>
     </div>
 
-    <script>
-        /* ===== RKCPlay: API достижений ===== */
-        function rkcUnlock(id){
-            try{
-                if(window.parent && window.parent.RKC && window.parent.RKC.unlock) window.parent.RKC.unlock(id);
-                else if(window.parent && window.parent !== window)
-                    window.parent.postMessage({type:'rkc:ach:unlock', id:id}, '*');
-            }catch(e){}
-        }
-
-        const GAME_BALANCE = {
-            towers: {
-                basic: {
-                    id: 'basic', name: 'ПУЛЬСАР', cost: 75, range: 2.5, damage: 19.0, fireRate: 35,
-                    color: '#00f2ff', type: 'single', desc: 'Универсальный пульсатор.'
-                },
-                fast: {
-                    id: 'fast', name: 'ЛАЗЕР', cost: 200, range: 2.4, damage: 7.0, fireRate: 8,
-                    color: '#00ff66', type: 'single', desc: 'Прожигающий лазер.'
-                },
-                tesla: {
-                    id: 'tesla', name: 'ТЕСЛА', cost: 250, range: 2.3, damage: 15.0, fireRate: 45,
-                    color: '#b026ff', type: 'chain', desc: 'Цепь молний на 3 врага.'
-                },
-                mercenary: {
-                    id: 'mercenary', name: 'НАЕМНИК', cost: 350, range: 0, damage: 0, fireRate: 470,
-                    color: '#facc15', type: 'spawner', desc: 'Пехота. Замедляет врагов на дороге.'
-                },
-                flamer: {
-                    id: 'flamer', name: 'ОГНЕМЕТ', cost: 300, range: 1.6, damage: 1.2, fireRate: 4,
-                    color: '#ff5500', type: 'area', desc: 'Урон по площади. Бьёт больнее со временем.'
-                },
-                freezer: {
-                    id: 'freezer', name: 'КРИО-ЛУЧ', cost: 150, range: 2.2, damage: 0.5, fireRate: 15,
-                    color: '#00e5ff', type: 'slow', desc: 'Крио-замедление на 55%. Время заморозки: 1.5 сек.'
-                },
-                plasma: {
-                    id: 'plasma', name: 'ПЛАЗМА', cost: 420, range: 3.6, damage: 75.0, fireRate: 110,
-                    color: '#ff0077', type: 'mortar', desc: 'Тяжелая мортира. Большой урон взрывом.'
-                },
-                booster: {
-                    id: 'booster', name: 'БУСТЕР', cost: 280, range: 1.6, damage: 0, fireRate: 0,
-                    color: '#ffea00', type: 'boost', desc: 'Увеличивает урон союзников в радиусе на +30%.'
-                },
-                sniper: {
-                    id: 'sniper', name: 'СНАЙПЕР', cost: 480, range: 5.0, damage: 150.0, fireRate: 200,
-                    color: '#ff003c', type: 'sniper', desc: 'Рельсотрон. Приоритет: Медики -> Боссы -> Танки.'
-                },
-                farm: {
-                    id: 'farm', name: 'ФЕРМА', cost: 250, range: 0, damage: 0, fireRate: 0,
-                    color: '#22c55e', type: 'farm', income: 60,
-                    desc: 'Не атакует. Даёт +60 кредитов в начале каждой новой волны.'
-                },
-                mg: {
-                    id: 'mg', name: 'ПУЛЕМЕТ', cost: 320, range: 3.0, damage: 10.0,
-                    fireRate: 20, maxFireRate: 150, rampStep: 20, coolStep: 5,
-                    color: '#f97316', type: 'mg',
-                    desc: 'Бьёт по самому слабому по ХП врагу. Разгоняется в бою, простой сбрасывает скорострельность.'
-                }
-            },
-            mercenaries: {
-                baseHp: 50.25,
-                hpScaling: 8.55,
-                speed: 0.026,
-                damage: 2.0,
-                damageScaling: 0.25
-            },
-            enemies: {
-                baseHp: 50.0,
-                hpScaling: 42.0,
-                baseSpeed: 0.018,
-                speedScaling: 0.0006,
-                baseReward: 15.0,
-                rewardScaling: 1.5
-            }
-        };
-
-        const DEV_MODE = { active: false, godMode: false };
-
-        let audioCtx = null;
-        let isMuted = false;
-
-        function initAudio() {
-            if (!audioCtx) {
-                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            }
-        }
-
-        function unlockAudio() {
-            initAudio();
-            if (audioCtx && audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
-            document.body.removeEventListener('click', unlockAudio);
-            document.body.removeEventListener('touchstart', unlockAudio);
-        }
-        document.body.addEventListener('click', unlockAudio);
-        document.body.addEventListener('touchstart', unlockAudio);
-
-        function toggleMute() {
-            isMuted = !isMuted;
-            document.getElementById('sound-toggle').innerText = isMuted ? "🔇 ЗВУК: ВЫКЛ" : "🔊 ЗВУК: ВКЛ";
-            initAudio();
-        }
-
-        function playSound(type) {
-            if (isMuted) return;
-            initAudio();
-            if (!audioCtx || audioCtx.state === 'suspended') return;
-
-            try {
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.connect(gain); gain.connect(audioCtx.destination);
-                const now = audioCtx.currentTime;
-
-                if (type === 'laser') {
-                    osc.type = 'sawtooth'; osc.frequency.setValueAtTime(600, now);
-                    osc.frequency.exponentialRampToValueAtTime(120, now + 0.15);
-                    gain.gain.setValueAtTime(0.1, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
-                    osc.start(now); osc.stop(now + 0.15);
-                } else if (type === 'pulse') {
-                    osc.type = 'triangle'; osc.frequency.setValueAtTime(300, now);
-                    osc.frequency.exponentialRampToValueAtTime(50, now + 0.2);
-                    gain.gain.setValueAtTime(0.15, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
-                    osc.start(now); osc.stop(now + 0.2);
-                } else if (type === 'tesla') {
-                    osc.type = 'sawtooth'; osc.frequency.setValueAtTime(1100, now);
-                    gain.gain.setValueAtTime(0.06, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.09);
-                    osc.start(now); osc.stop(now + 0.09);
-                } else if (type === 'plasma') {
-                    osc.type = 'sine'; osc.frequency.setValueAtTime(150, now);
-                    osc.frequency.exponentialRampToValueAtTime(20, now + 0.45);
-                    gain.gain.setValueAtTime(0.3, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.45);
-                    osc.start(now); osc.stop(now + 0.45);
-                } else if (type === 'freeze') {
-                    osc.type = 'sine'; osc.frequency.setValueAtTime(400, now);
-                    osc.frequency.exponentialRampToValueAtTime(1200, now + 0.25);
-                    gain.gain.setValueAtTime(0.12, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
-                    osc.start(now); osc.stop(now + 0.25);
-                } else if (type === 'explosion') {
-                    osc.type = 'triangle'; osc.frequency.setValueAtTime(180, now);
-                    gain.gain.setValueAtTime(0.35, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
-                    osc.start(now); osc.stop(now + 0.35);
-                } else if (type === 'damage') {
-                    osc.type = 'sawtooth'; osc.frequency.setValueAtTime(100, now);
-                    gain.gain.setValueAtTime(0.25, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
-                    osc.start(now); osc.stop(now + 0.25);
-                }
-            } catch (e) {}
-        }
-
-        const canvas = document.getElementById('gameCanvas');
-        const ctx = canvas.getContext('2d');
-        const moneyDisplay = document.getElementById('money-display');
-        const livesDisplay = document.getElementById('lives-display');
-        const nextWaveBtn = document.getElementById('next-wave-btn');
-        const waveNumSpan = document.getElementById('wave-num');
-        const inventoryModal = document.getElementById('inventory-modal');
-        const inventoryList = document.getElementById('inventory-list');
-        const towerSlots = document.getElementById('tower-slots');
-
-        const GRID_WIDTH = 10;
-        const GRID_HEIGHT = 15;
-        let cellSize = 0;
-
-        let playerCrystals = 0;
-        try {
-            playerCrystals = parseInt(localStorage.getItem('faerg_crystals')) || 0;
-        } catch (e) {
-            playerCrystals = 0;
-        }
-
-        let globalUpgrades = { damage: 0, lives: 0, gold: 0, unlockPlasma: false, unlockBooster: false };
-        try {
-            const saved = localStorage.getItem('faerg_upgrades');
-            if (saved) {
-                globalUpgrades = JSON.parse(saved);
-            }
-        } catch (e) {
-            console.warn("Ошибка загрузки сохранений. Сброшено по умолчанию.", e);
-        }
-
-        function saveProgression() {
-            localStorage.setItem('faerg_crystals', playerCrystals);
-            localStorage.setItem('faerg_upgrades', JSON.stringify(globalUpgrades));
-            updateMetaDisplays();
-        }
-
-        function updateMetaDisplays() {
-            document.getElementById('meta-crystal-display').innerText = `💎 ${playerCrystals}`;
-            document.getElementById('shop-crystal-display').innerText = `💎 ${playerCrystals}`;
-        }
-
-        let currentDifficulty = 'NORMAL';
-        const DIFFICULTY_SETTINGS = {
-            EASY: { name: 'Легко', hpMult: 0.7, goldMult: 1.25, startGold: 1000, startLives: 35, crystalMult: 0.7, maxWave: 30 },
-            NORMAL: { name: 'Нормально', hpMult: 1.0, goldMult: 1.0, startGold: 800, startLives: 25, crystalMult: 1.0, maxWave: 40 },
-            HARD: { name: 'Сложно', hpMult: 1.5, goldMult: 0.75, startGold: 600, startLives: 15, crystalMult: 1.8, maxWave: 50 },
-            INFINITE: { name: 'Бездна', hpMult: 1.0, goldMult: 1.0, startGold: 750, startLives: 1, crystalMult: 2.5, maxWave: Infinity }
-        };
-
-        let money = 800; let lives = 25; let wave = 0;
-        let waveSpawningDone = true; let autoWaveEnabled = false; let autoWaveScheduled = false;
-        let gameActive = false; let currentScreen = 'main-menu';
-        let selectedTowerType = null; let activeSelectedTower = null;
-        let mouseGridX = -1; let mouseGridY = -1; let screenShake = 0;
-
-        let enemies = []; let towers = []; let projectiles = [];
-        let particles = []; let allies = []; let damagePopups = [];
-
-        const path = [
-            {x: 1, y: 0}, {x: 1, y: 3}, {x: 8, y: 3}, {x: 8, y: 6},
-            {x: 2, y: 6}, {x: 2, y: 10}, {x: 7, y: 10}, {x: 7, y: 14}
-        ];
-
-        let selectedInventory = ['basic', 'fast', 'mercenary', 'sniper'];
-        const builtTowerTypes = new Set();
-
-        const UPGRADE_METADATA = [
-            { key: 'damage', title: 'Питание Резонаторов', max: 5, baseCost: 5, stepCost: 5, desc: 'Повышает урон всех башен на +10% за уровень.' },
-            { key: 'lives', title: 'Щиты Базы', max: 5, baseCost: 3, stepCost: 3, desc: 'Добавляет +2 жизни к стартовому запасу.' },
-            { key: 'gold', title: 'Субсидии Командования', max: 5, baseCost: 4, stepCost: 4, desc: 'Дает +$50 стартового бюджета на операцию.' },
-            { key: 'unlockPlasma', title: 'Технология «ПЛАЗМА»', max: 1, baseCost: 10, stepCost: 0, desc: 'Разблокирует тяжелую плазменную мортиру.' },
-            { key: 'unlockBooster', title: 'Технология «БУСТЕР»', max: 1, baseCost: 12, stepCost: 0, desc: 'Дает доступ к бустеру урона башен.' }
-        ];
-
-        function showScreen(screenId) {
-            const screens = ['main-menu', 'world-select', 'shop-screen', 'help-screen', 'game-container'];
-            screens.forEach(id => {
-                const el = document.getElementById(id);
-                if (el) {
-                    if (id === screenId) {
-                        el.classList.remove('hidden');
-                        el.classList.add('flex');
-                    } else {
-                        el.classList.add('hidden');
-                        el.classList.remove('flex');
-                    }
-                }
-            });
-
-            currentScreen = screenId;
-            if (screenId === 'shop-screen') renderShopUpgrades();
-            if (screenId === 'game-container') setTimeout(resize, 60);
-            updateMetaDisplays();
-        }
-
-        function renderShopUpgrades() {
-            const list = document.getElementById('shop-upgrades-list');
-            list.innerHTML = '';
-
-            UPGRADE_METADATA.forEach(upg => {
-                const isBool = upg.max === 1;
-                const currentVal = globalUpgrades[upg.key];
-                const isMax = isBool ? currentVal === true : currentVal >= upg.max;
-                const cost = isBool ? upg.baseCost : (upg.baseCost + currentVal * upg.stepCost);
-
-                const div = document.createElement('div');
-                div.className = 'p-2.5 bg-slate-900 border border-slate-800 rounded-lg flex justify-between items-center gap-2';
-
-                let progBar = '';
-                if (!isBool) {
-                    progBar = `<div class="flex gap-1 mt-1">`;
-                    for (let i = 1; i <= upg.max; i++) {
-                        progBar += `<div class="w-2.5 h-2 rounded-sm ${i <= currentVal ? 'bg-cyan-400' : 'bg-slate-800'}"></div>`;
-                    }
-                    progBar += `</div>`;
-                } else {
-                    progBar = `<span class="text-[9px] font-bold ${currentVal ? 'text-cyan-400' : 'text-slate-500'}">${currentVal ? '[Открыто]' : '[Закрыто]'}</span>`;
-                }
-
-                div.innerHTML = `
-                    <div class="max-w-[70%] text-left">
-                        <h4 class="text-[11px] font-black text-white uppercase tracking-wide">${upg.title}</h4>
-                        <p class="text-[9px] text-slate-400 mt-0.5 leading-tight">${upg.desc}</p>
-                        ${progBar}
-                    </div>
-                    <button onclick="buyUpgrade('${upg.key}', ${cost}, ${isMax})" ${isMax ? 'disabled' : ''} class="px-2.5 py-1.5 rounded font-black text-[9px] uppercase tracking-wider shrink-0 ${isMax ? 'bg-slate-800 text-slate-500' : 'bg-yellow-500 text-black hover:bg-yellow-400'}">
-                        ${isMax ? 'МАКС' : `💎 ${cost}`}
-                    </button>
-                `;
-                list.appendChild(div);
-            });
-            updateMetaDisplays();
-        }
-
-        function buyUpgrade(key, cost, isMax) {
-            if (isMax || playerCrystals < cost) { playSound('damage'); return; }
-            playerCrystals -= cost;
-            if (typeof globalUpgrades[key] === 'boolean') globalUpgrades[key] = true;
-            else globalUpgrades[key]++;
-            saveProgression(); renderShopUpgrades(); playSound('freeze');
-        }
-
-        function resetUpgrades() {
-            if (confirm("Сбросить все технологии? Ваши кристаллы пропадут!")) {
-                globalUpgrades = { damage: 0, lives: 0, gold: 0, unlockPlasma: false, unlockBooster: false };
-                saveProgression(); renderShopUpgrades();
-            }
-        }
-
-        function selectDifficulty(diff) {
-            currentDifficulty = diff;
-            const set = DIFFICULTY_SETTINGS[diff];
-
-            money = set.startGold + (globalUpgrades.gold * 50);
-            lives = set.startLives + (globalUpgrades.lives * 2);
-            wave = 0; enemies = []; towers = []; projectiles = []; particles = []; allies = []; damagePopups = [];
-            waveSpawningDone = true; autoWaveScheduled = false;
-
-            document.getElementById('difficulty-badge').innerText = `СЕКТОР: ${set.name} // БЮДЖЕТ`;
-            document.getElementById('defeat-title').innerText = "ЛИКВИДАЦИЯ";
-            document.getElementById('defeat-title').className = "text-red-600 text-3xl font-black mb-1 tracking-widest";
-
-            initInventoryUI(); renderTowerButtons();
-            showScreen('game-container');
-            gameActive = true;
-            activeSelectedTower = null; updateSellPanel();
-            updateUI();
-        }
-
-        function exitToMenu() {
-            gameActive = false; document.getElementById('game-over').classList.add('hidden'); showScreen('main-menu');
-        }
-
-        function resetGameAndStart() {
-            document.getElementById('game-over').classList.add('hidden'); selectDifficulty(currentDifficulty);
-        }
-
-        function initInventoryUI() {
-            inventoryList.innerHTML = '';
-            Object.values(GAME_BALANCE.towers).forEach(t => {
-                if (t.id === 'plasma' && !globalUpgrades.unlockPlasma) return;
-                if (t.id === 'booster' && !globalUpgrades.unlockBooster) return;
-
-                const isSelected = selectedInventory.includes(t.id);
-                const div = document.createElement('div');
-                div.className = `p-2 rounded bg-slate-900 border flex justify-between items-center cursor-pointer ${isSelected ? 'border-cyan-500 bg-cyan-950/20' : 'border-slate-800'}`;
-                div.innerHTML = `
-                    <div class="flex flex-col text-left">
-                        <span class="text-xs font-bold text-slate-200">${t.name}</span>
-                        <span class="text-[9px] text-slate-400">${t.desc}</span>
-                    </div>
-                    <div class="text-[10px] font-mono text-yellow-400 font-bold">$${t.cost}</div>
-                `;
-                div.onclick = () => {
-                    if (selectedInventory.includes(t.id)) {
-                        if (selectedInventory.length > 1) selectedInventory = selectedInventory.filter(id => id !== t.id);
-                    } else if (selectedInventory.length < 4) {
-                        selectedInventory.push(t.id);
-                    }
-                    initInventoryUI(); renderTowerButtons();
-                };
-                inventoryList.appendChild(div);
-            });
-        }
-
-        function renderTowerButtons() {
-            towerSlots.querySelectorAll('.tower-btn').forEach(b => b.remove());
-            selectedInventory.forEach(id => {
-                const t = GAME_BALANCE.towers[id];
-                const btn = document.createElement('button');
-                btn.id = `btn-${t.id}`;
-                btn.className = 'tower-btn rounded-lg flex flex-col items-center justify-center h-11 md:h-14 transition-all p-1';
-                btn.onclick = (e) => { e.stopPropagation(); selectTower(t.id); };
-                btn.innerHTML = `<span class="tracking-tight text-[9px] md:text-[11px] font-black uppercase leading-tight">${t.name}</span><span class="text-[9px] font-mono opacity-90 font-bold mt-0.5">$${t.cost}</span>`;
-                towerSlots.insertBefore(btn, nextWaveBtn);
-            });
-            updateUI();
-        }
-
-        function toggleInventory() {
-            const modal = document.getElementById('inventory-modal');
-            if (modal.classList.contains('hidden')) {
-                modal.classList.remove('hidden'); modal.classList.add('flex'); gameActive = false;
-            } else {
-                modal.classList.add('hidden'); modal.classList.remove('flex'); gameActive = true;
-            }
-        }
-
-        function resize() {
-            if (currentScreen !== 'game-container') return;
-            const container = document.getElementById('game-wrapper');
-            if (!container) return;
-
-            const dpr = window.devicePixelRatio || 1;
-            const maxW = container.clientWidth;
-            const maxH = container.clientHeight;
-
-            cellSize = Math.min(maxW / GRID_WIDTH, maxH / GRID_HEIGHT);
-
-            const logicalWidth = cellSize * GRID_WIDTH;
-            const logicalHeight = cellSize * GRID_HEIGHT;
-
-            canvas.width = logicalWidth * dpr;
-            canvas.height = logicalHeight * dpr;
-            canvas.style.width = `${logicalWidth}px`;
-            canvas.style.height = `${logicalHeight}px`;
-
-            ctx.scale(dpr, dpr);
-        }
-
-        window.addEventListener('resize', resize);
-
-        function initDevPanel() {
-            const panel = document.getElementById('dev-panel');
-            if (!DEV_MODE.active) { panel.classList.add('hidden'); return; }
-            panel.classList.remove('hidden');
-            renderDevUpgrades();
-        }
-
-        function devAddMoney() {
-            money += 10000;
-            updateUI();
-        }
-
-        function devAddCrystals() {
-            playerCrystals += 1000;
-            saveProgression();
-        }
-
-        function devUnlockAll() {
-            globalUpgrades.unlockPlasma = true;
-            globalUpgrades.unlockBooster = true;
-            selectedInventory = Object.keys(GAME_BALANCE.towers);
-            saveProgression();
-            initInventoryUI(); renderTowerButtons();
-        }
-
-        function devSkipWave() {
-            if (!gameActive) return;
-            enemies = [];
-            wave++;
-            spawnWave();
-            updateUI();
-        }
-
-        function devToggleGod() {
-            DEV_MODE.godMode = !DEV_MODE.godMode;
-            document.getElementById('dev-god-btn').innerText = `GOD MODE: ${DEV_MODE.godMode ? 'ON' : 'OFF'}`;
-            if (DEV_MODE.godMode) lives = Math.max(lives, 9999);
-        }
-
-        function devAdjustUpgrade(key, delta) {
-            const meta = UPGRADE_METADATA.find(u => u.key === key);
-            if (!meta) return;
-            if (typeof globalUpgrades[key] === 'boolean') {
-                globalUpgrades[key] = delta > 0 ? true : false;
-            } else {
-                globalUpgrades[key] = Math.max(0, Math.min(meta.max, globalUpgrades[key] + delta));
-            }
-            saveProgression();
-            renderDevUpgrades();
-            if (currentScreen === 'shop-screen') renderShopUpgrades();
-        }
-
-        function renderDevUpgrades() {
-            const container = document.getElementById('dev-upgrades');
-            if (!container) return;
-            container.innerHTML = '';
-            UPGRADE_METADATA.forEach(upg => {
-                const isBool = upg.max === 1;
-                const val = globalUpgrades[upg.key];
-                const row = document.createElement('div');
-                row.className = 'flex justify-between items-center gap-1';
-                row.innerHTML = `
-                    <span class="truncate">${upg.title}</span>
-                    <span class="flex items-center gap-0.5 shrink-0">
-                        <button class="bg-red-950/60 border border-red-500/40 rounded px-1" onclick="devAdjustUpgrade('${upg.key}', -1)">-</button>
-                        <span class="w-4 text-center">${isBool ? (val ? '✓' : '✗') : val}</span>
-                        <button class="bg-green-950/60 border border-green-500/40 rounded px-1" onclick="devAdjustUpgrade('${upg.key}', 1)">+</button>
-                    </span>
-                `;
-                container.appendChild(row);
-            });
-        }
-
-        function init() {
-            initInventoryUI(); renderTowerButtons(); updateMetaDisplays();
-            initDevPanel();
-
-            canvas.addEventListener('mousemove', e => {
-                const rect = canvas.getBoundingClientRect();
-                mouseGridX = Math.floor((e.clientX - rect.left) / cellSize);
-                mouseGridY = Math.floor((e.clientY - rect.top) / cellSize);
-            });
-            canvas.addEventListener('mouseleave', () => { mouseGridX = -1; mouseGridY = -1; });
-
-            document.body.addEventListener('click', (e) => {
-                if(!e.target.closest('canvas') && !e.target.closest('.tower-btn') && !e.target.closest('#sell-panel') && !e.target.closest('#dev-panel')) {
-                    selectedTowerType = null; activeSelectedTower = null;
-                    document.querySelectorAll('.tower-btn').forEach(b => b.classList.remove('active'));
-                    updateSellPanel();
-                }
-            });
-
-            requestAnimationFrame(gameLoop);
-        }
-
-        function updateUI() {
-            moneyDisplay.innerText = `$${Math.floor(money)}`;
-            livesDisplay.innerText = Math.max(0, lives);
-            const set = DIFFICULTY_SETTINGS[currentDifficulty];
-            const maxLabel = set.maxWave === Infinity ? '∞' : set.maxWave;
-            const nextWaveNum = Math.min(wave + 1, set.maxWave === Infinity ? wave + 1 : set.maxWave);
-            waveNumSpan.innerText = `${nextWaveNum}/${maxLabel}`;
-
-            if (lives <= 0 && gameActive) triggerGameOver(false);
-
-            selectedInventory.forEach(id => {
-                const btn = document.getElementById(`btn-${id}`);
-                if (btn) btn.disabled = money < GAME_BALANCE.towers[id].cost;
-            });
-        }
-
-        function triggerGameOver(isVictory) {
-            gameActive = false;
-            const report = document.getElementById('earnings-report');
-            const overScreen = document.getElementById('game-over');
-            const title = document.getElementById('defeat-title');
-            const set = DIFFICULTY_SETTINGS[currentDifficulty];
-
-            let crystalsEarned = Math.floor(wave * set.crystalMult);
-            if (isVictory) crystalsEarned += 5;
-            playerCrystals += crystalsEarned; saveProgression();
-
-            if (isVictory) {
-                // --- достижения: победа ---
-                rkcUnlock('victory');
-                if (currentDifficulty === 'HARD') rkcUnlock('hard_win');
-
-                title.innerText = "ПОБЕДА"; title.className = "text-green-400 text-3xl font-black mb-1 tracking-widest";
-                report.innerText = `СЕКТОР ЗАЩИЩЕН // Получено кристаллов: 💎 ${crystalsEarned}`;
-            } else {
-                title.innerText = "ЛИКВИДАЦИЯ"; title.className = "text-red-600 text-3xl font-black mb-1 tracking-widest";
-                report.innerText = `ПОТЕРИ КРИТИЧЕСКИЕ // Кристаллы Ядра: 💎 ${crystalsEarned}`;
-            }
-
-            playSound('explosion'); overScreen.classList.remove('hidden');
-        }
-
-        function selectTower(type) {
-            activeSelectedTower = null; updateSellPanel();
-            selectedTowerType = (selectedTowerType === type) ? null : type;
-            document.querySelectorAll('.tower-btn').forEach(b => b.classList.remove('active'));
-            if (selectedTowerType) document.getElementById(`btn-${type}`).classList.add('active');
-        }
-
-        canvas.addEventListener('mousedown', e => { e.stopPropagation(); handleInput(e.clientX, e.clientY); });
-        canvas.addEventListener('touchstart', e => {
-            e.stopPropagation(); e.preventDefault(); handleInput(e.touches[0].clientX, e.touches[0].clientY);
-        }, {passive: false});
-
-        function handleInput(clientX, clientY) {
-            if (!gameActive) return;
-            const rect = canvas.getBoundingClientRect();
-            const x = Math.floor((clientX - rect.left) / cellSize);
-            const y = Math.floor((clientY - rect.top) / cellSize);
-            if (x < 0 || x >= GRID_WIDTH || y < 0 || y >= GRID_HEIGHT) return;
-
-            const existingTower = towers.find(t => t.gridX === x && t.gridY === y);
-
-            if (selectedTowerType) {
-                const onPath = isPointOnPath(x, y);
-                if (!existingTower && !onPath && money >= GAME_BALANCE.towers[selectedTowerType].cost) {
-                    money -= GAME_BALANCE.towers[selectedTowerType].cost;
-                    const damageBonus = 1 + (globalUpgrades.damage * 0.1);
-                    const baseT = GAME_BALANCE.towers[selectedTowerType];
-
-                    towers.push({
-                        gridX: x, gridY: y, x: (x + 0.5) * cellSize, y: (y + 0.5) * cellSize,
-                        ...JSON.parse(JSON.stringify(baseT)), damage: baseT.damage * damageBonus,
-                        cooldown: 0, heat: 0,
-                        mgCurrentRate: baseT.maxFireRate || baseT.fireRate
-                    });
-
-                    // --- достижения: постройка ---
-                    builtTowerTypes.add(selectedTowerType);
-                    rkcUnlock('first_tower');
-                    const allIds = Object.keys(GAME_BALANCE.towers);
-                    if (allIds.every(id => builtTowerTypes.has(id))) rkcUnlock('arsenal');
-
-                    selectedTowerType = null;
-                    document.querySelectorAll('.tower-btn').forEach(b => b.classList.remove('active'));
-                    updateUI(); playSound('pulse');
-                }
-            } else { activeSelectedTower = existingTower || null; updateSellPanel(); }
-        }
-
-        function updateSellPanel() {
-            const panel = document.getElementById('sell-panel');
-            if (activeSelectedTower) {
-                const baseT = GAME_BALANCE.towers[activeSelectedTower.id];
-                const refund = Math.floor(baseT.cost * 0.6);
-                document.getElementById('sell-tower-name').innerText = baseT.name;
-                document.getElementById('sell-tower-refund').innerText = `+$${refund}`;
-                panel.classList.remove('hidden'); panel.classList.add('flex');
-            } else {
-                panel.classList.add('hidden'); panel.classList.remove('flex');
-            }
-        }
-
-        function sellSelectedTower() {
-            if (!activeSelectedTower) return;
-            const baseT = GAME_BALANCE.towers[activeSelectedTower.id];
-            const refund = Math.floor(baseT.cost * 0.6);
-            money += refund;
-            towers = towers.filter(t => t !== activeSelectedTower);
-            activeSelectedTower = null;
-            rkcUnlock('sold');
-            updateSellPanel(); updateUI(); playSound('pulse');
-        }
-
-        function toggleAutoWave() {
-            autoWaveEnabled = !autoWaveEnabled;
-            const btn = document.getElementById('auto-wave-toggle');
-            btn.innerText = `Авто: ${autoWaveEnabled ? 'Вкл' : 'Выкл'}`;
-            btn.classList.toggle('text-emerald-400', autoWaveEnabled);
-            btn.classList.toggle('border-emerald-500/50', autoWaveEnabled);
-            btn.classList.toggle('text-slate-400', !autoWaveEnabled);
-        }
-
-        function isPointOnPath(x, y) {
-            for (let i = 1; i < path.length; i++) {
-                const p1 = path[i-1], p2 = path[i];
-                if (x >= Math.min(p1.x, p2.x) && x <= Math.max(p1.x, p2.x) &&
-                    y >= Math.min(p1.y, p2.y) && y <= Math.max(p1.y, p2.y)) return true;
-            }
-            return false;
-        }
-
-        nextWaveBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const set = DIFFICULTY_SETTINGS[currentDifficulty];
-            if (enemies.length === 0 && gameActive && wave < set.maxWave) { wave++; spawnWave(); }
-        });
-
-        function spawnWave() {
-            const set = DIFFICULTY_SETTINGS[currentDifficulty];
-            const infiniteMultiplier = currentDifficulty === 'INFINITE' ? Math.pow(1.15, wave) : 1;
-            const isBossWave = wave > 0 && wave % 10 === 0;
-            const count = isBossWave ? 1 : (6 + wave * 3);
-            waveSpawningDone = false;
-            if (count === 0) waveSpawningDone = true;
-
-            const farms = towers.filter(t => t.type === 'farm');
-            if (farms.length > 0) {
-                let farmIncome = 0;
-                farms.forEach(t => { farmIncome += (t.income || 60); createDamagePopup(t.x, t.y, `+${t.income || 60}`, '#22c55e'); });
-                money += farmIncome; updateUI();
-            }
-
-            let extraBossSlots = new Set();
-            if (wave > 30 && !isBossWave) {
-                const bossCount = Math.min(count, 1 + Math.floor(Math.random() * 3));
-                while (extraBossSlots.size < bossCount) {
-                    extraBossSlots.add(Math.floor(Math.random() * count));
-                }
-            }
-
-            for (let i = 0; i < count; i++) {
-                setTimeout(() => {
-                    if (i === count - 1) waveSpawningDone = true;
-                    if (lives <= 0 || !gameActive) return;
-                    let type = 'drone';
-                    if (isBossWave) type = 'boss';
-                    else if (extraBossSlots.has(i)) type = 'boss';
-                    else {
-                        const roll = Math.random();
-                        if (wave > 2 && roll < 0.25) type = 'car';
-                        if (wave > 4 && roll > 0.85) type = 'healer';
-                        if (wave > 6 && roll > 0.7 && roll <= 0.85) type = 'tank';
-                    }
-
-                    const e = {
-                        x: (path[0].x + 0.5) * cellSize, y: (path[0].y + 0.5) * cellSize, targetNode: 1,
-                        hp: (GAME_BALANCE.enemies.baseHp + wave * GAME_BALANCE.enemies.hpScaling) * set.hpMult * infiniteMultiplier,
-                        reward: (GAME_BALANCE.enemies.baseReward + wave * GAME_BALANCE.enemies.rewardScaling) * set.goldMult,
-                        speed: (GAME_BALANCE.enemies.baseSpeed + wave * GAME_BALANCE.enemies.speedScaling) * cellSize,
-                        size: cellSize * 0.35, type, slowTimer: 0
-                    };
-
-                    if (type === 'car') { e.speed *= 1.8; e.hp *= 0.8; }
-                    else if (type === 'tank') { e.hp *= 4.5; e.speed *= 0.5; e.size *= 1.35; }
-                    else if (type === 'healer') { e.hp *= 1.0; e.speed *= 0.9; e.size *= 1.1; }
-                    else if (type === 'boss') { e.hp *= 15; e.speed = 0.01 * cellSize; e.size = cellSize * 0.7; e.reward *= 10; }
-
-                    e.maxHp = e.hp; enemies.push(e);
-                }, i * 750);
-            }
-        }
-
-        function spawnMercenary(tower) {
-            let closestNode = 0; let minDist = Infinity;
-            path.forEach((p, idx) => {
-                const d = Math.sqrt(((p.x+0.5)*cellSize - tower.x)**2 + ((p.y+0.5)*cellSize - tower.y)**2);
-                if (d < minDist) { minDist = d; closestNode = idx; }
-            });
-
-            const mercConf = GAME_BALANCE.mercenaries;
-
-            allies.push({
-                x: (path[closestNode].x + 0.5) * cellSize, y: (path[closestNode].y + 0.5) * cellSize,
-                targetNode: Math.max(0, closestNode - 1),
-                hp: mercConf.baseHp + wave * mercConf.hpScaling,
-                maxHp: mercConf.baseHp + wave * mercConf.hpScaling,
-                speed: mercConf.speed * cellSize,
-                damage: mercConf.damage + (wave * mercConf.damageScaling),
-                size: cellSize * 0.25
-            });
-        }
-
-        function createDamagePopup(x, y, text, color = '#ff3333') {
-            damagePopups.push({ x: x + (Math.random() - 0.5) * 10, y: y - 10, text, color, life: 1.0 });
-        }
-
-        let devFrameCount = 0;
-        let devFpsAccum = performance.now();
-
-        function gameLoop() {
-            if (DEV_MODE.active) {
-                devFrameCount++;
-                const now = performance.now();
-                if (now - devFpsAccum >= 500) {
-                    const fps = Math.round((devFrameCount * 1000) / (now - devFpsAccum));
-                    const fpsEl = document.getElementById('dev-fps');
-                    if (fpsEl) fpsEl.innerText = `FPS: ${fps}`;
-                    devFrameCount = 0; devFpsAccum = now;
-                }
-            }
-            if (gameActive) {
-                if (screenShake > 0) screenShake -= 0.1;
-
-                for (let i = enemies.length - 1; i >= 0; i--) {
-                    const e = enemies[i];
-                    let actualSpeed = e.speed;
-                    if (e.slowTimer > 0) { e.slowTimer--; actualSpeed *= 0.45; }
-
-                    const blocker = allies.find(a => Math.sqrt((a.x - e.x)**2 + (a.y - e.y)**2) < cellSize * 0.45);
-                    if (blocker) {
-                        e.hp -= blocker.damage; blocker.hp -= (e.type === 'tank' ? 1.6 : 0.8);
-                        if (Math.random() < 0.15) createParticles(e.x, e.y, 1, '#ff3333');
-                        continue;
-                    }
-
-                    const target = path[e.targetNode];
-                    const tx = (target.x + 0.5) * cellSize, ty = (target.y + 0.5) * cellSize;
-                    const dx = tx - e.x, dy = ty - e.y, dist = Math.sqrt(dx*dx + dy*dy);
-
-                    if (dist < actualSpeed) {
-                        e.targetNode++;
-                        if (e.targetNode >= path.length) {
-                            if (!DEV_MODE.godMode) {
-                                lives -= (e.type === 'boss' ? 10 : (e.type === 'tank' ? 3 : 1));
-                            }
-                            screenShake = 4.0; playSound('damage'); enemies.splice(i, 1); updateUI();
-                        }
-                    } else { e.x += (dx/dist)*actualSpeed; e.y += (dy/dist)*actualSpeed; }
-
-                    if (e.type === 'healer' && Math.random() < 0.05) {
-                        enemies.forEach(other => {
-                            if (other !== e && other.type !== 'healer' && Math.sqrt((other.x - e.x)**2 + (other.y - e.y)**2) < cellSize * 1.5) {
-                                const heal = Math.min(other.maxHp - other.hp, other.maxHp * 0.08);
-                                if (heal > 0) { other.hp += heal; createParticles(other.x, other.y, 2, '#39ff14'); }
-                            }
-                        });
-                    }
-                }
-
-                for (let i = allies.length - 1; i >= 0; i--) {
-                    const a = allies[i];
-                    if (a.hp <= 0) { createParticles(a.x, a.y, 5, '#0088ff'); allies.splice(i, 1); continue; }
-
-                    if (enemies.some(e => Math.sqrt((e.x - a.x)**2 + (e.y - a.y)**2) < cellSize * 0.45)) continue;
-
-                    const target = path[a.targetNode];
-                    const tx = (target.x + 0.5) * cellSize, ty = (target.y + 0.5) * cellSize;
-
-                    if (a.targetNode === 0) {
-                        const dx = tx - a.x, dy = ty - a.y, dist = Math.sqrt(dx*dx + dy*dy);
-                        if (dist > 1) {
-                            a.x += (dx/dist)*a.speed; a.y += (dy/dist)*a.speed;
-                        }
-                        continue;
-                    }
-
-                    const dx = tx - a.x, dy = ty - a.y, dist = Math.sqrt(dx*dx + dy*dy);
-                    if (dist < a.speed) {
-                        a.targetNode--;
-                    } else {
-                        a.x += (dx/dist)*a.speed; a.y += (dy/dist)*a.speed;
-                    }
-                }
-
-                for (let i = enemies.length - 1; i >= 0; i--) {
-                    if (enemies[i].hp <= 0) {
-                        money += Math.floor(enemies[i].reward); createParticles(enemies[i].x, enemies[i].y, 8, '#ff4400');
-                        if (enemies[i].type === 'boss') { screenShake = 8.0; playSound('explosion'); }
-                        enemies.splice(i, 1); updateUI();
-                    }
-                }
-
-                const boosterTowers = towers.filter(t => t.type === 'boost');
-
-                towers.forEach(t => {
-                    if (t.type === 'boost' || t.type === 'farm') return;
-                    const isBoosted = boosterTowers.some(b => Math.sqrt((b.x - t.x)**2 + (b.y - t.y)**2) < b.range * cellSize);
-                    const damageMultiplier = isBoosted ? 1.3 : 1.0;
-
-                    if (t.type === 'mg') {
-                        const hasTargetNow = enemies.some(e => Math.sqrt((e.x-t.x)**2 + (e.y-t.y)**2) < t.range*cellSize);
-                        if (!hasTargetNow) {
-                            t.mgCurrentRate = Math.min(t.maxFireRate, (t.mgCurrentRate || t.maxFireRate) + t.coolStep);
-                        }
-                    }
-
-                    t.cooldown--;
-                    if (t.cooldown <= 0) {
-                        const inRange = enemies.filter(e => Math.sqrt((e.x-t.x)**2 + (e.y-t.y)**2) < t.range*cellSize);
-
-                        if (t.type === 'spawner') { spawnMercenary(t); t.cooldown = t.fireRate; }
-                        else if (t.type === 'slow') {
-                            const target = enemies.find(e => Math.sqrt((e.x-t.x)**2 + (e.y-t.y)**2) < t.range*cellSize && e.slowTimer <= 0);
-                            if (target) {
-                                target.slowTimer = 90; projectiles.push({ x: t.x, y: t.y, tx: target.x, ty: target.y, life: 6, color: t.color, type: 'beam' });
-                                t.cooldown = t.fireRate; playSound('freeze');
-                            }
-                        } else if (t.type === 'sniper') {
-                            const targetsInRange = enemies.filter(e => Math.sqrt((e.x-t.x)**2 + (e.y-t.y)**2) < t.range*cellSize);
-                            if (targetsInRange.length > 0) {
-                                let target = null;
-                                target = targetsInRange.find(e => e.type === 'healer');
-                                if (!target) target = targetsInRange.find(e => e.type === 'boss');
-                                if (!target) target = targetsInRange.find(e => e.type === 'tank');
-                                if (!target) {
-                                    targetsInRange.sort((a, b) => b.hp - a.hp);
-                                    target = targetsInRange[0];
-                                }
-
-                                if (target) {
-                                    const currentDamage = t.damage * damageMultiplier;
-                                    projectiles.push({
-                                        x: t.x, y: t.y, tx: target.x, ty: target.y,
-                                        life: 6, color: t.color, type: 'rail'
-                                    });
-                                    target.hp -= currentDamage;
-                                    createDamagePopup(target.x, target.y, Math.floor(currentDamage), t.color);
-                                    playSound('plasma');
-                                    t.cooldown = t.fireRate;
-                                }
-                            }
-                        } else if (t.type === 'mortar') {
-                            const target = enemies.find(e => Math.sqrt((e.x-t.x)**2 + (e.y-t.y)**2) < t.range*cellSize);
-                            if (target) {
-                                projectiles.push({ x: t.x, y: t.y, tx: target.x, ty: target.y, life: 30, maxLife: 30, damage: t.damage * damageMultiplier, color: t.color, type: 'ball' });
-                                t.cooldown = t.fireRate; playSound('plasma');
-                            }
-                        } else if (t.type === 'area') {
-                            if (inRange.length > 0) {
-                                t.heat = Math.min(10, t.heat + 0.1); const currentDamage = (t.damage + t.heat * 0.15) * damageMultiplier;
-                                inRange.forEach(e => { e.hp -= currentDamage; if (Math.random() < 0.2) createDamagePopup(e.x, e.y, Math.floor(currentDamage), '#ff7700'); });
-                                projectiles.push({ x: t.x, y: t.y, life: 10, color: t.color, type: 'flame', angle: Math.random()*Math.PI*2, r: t.range*cellSize });
-                                t.cooldown = t.fireRate;
-                            } else { t.heat = Math.max(0, t.heat - 0.1); }
-                        } else if (t.type === 'chain') {
-                            if (inRange.length > 0) {
-                                inRange.slice(0, 3).forEach(e => {
-                                    const currentDamage = t.damage * damageMultiplier; e.hp -= currentDamage;
-                                    createDamagePopup(e.x, e.y, Math.floor(currentDamage), t.color);
-                                    projectiles.push({ x: t.x, y: t.y, tx: e.x, ty: e.y, life: 4, color: t.color, type: 'bolt' });
-                                });
-                                t.cooldown = t.fireRate; playSound('tesla');
-                            }
-                        } else if (t.type === 'mg') {
-                            if (inRange.length > 0) {
-                                const target = inRange.reduce((a, b) => a.hp < b.hp ? a : b);
-                                const currentDamage = t.damage * damageMultiplier;
-                                target.hp -= currentDamage;
-                                createDamagePopup(target.x, target.y, Math.floor(currentDamage), t.color);
-                                projectiles.push({ x: t.x, y: t.y, tx: target.x, ty: target.y, life: 3, color: t.color, type: 'bolt' });
-                                t.mgCurrentRate = Math.max(t.fireRate, (t.mgCurrentRate || t.maxFireRate) - t.rampStep);
-                                t.cooldown = t.mgCurrentRate;
-                                playSound('laser');
-                            }
-                        } else {
-                            const target = enemies.find(e => Math.sqrt((e.x-t.x)**2 + (e.y-t.y)**2) < t.range*cellSize);
-                            if (target) {
-                                const currentDamage = t.damage * damageMultiplier;
-                                projectiles.push({ x: t.x, y: t.y, target, speed: cellSize*0.35, damage: currentDamage, color: t.color, type: 'bullet' });
-                                t.cooldown = t.fireRate; playSound(t.id === 'fast' ? 'laser' : 'pulse');
-                            }
-                        }
-                    }
-                });
-
-                for (let i = projectiles.length-1; i >= 0; i--) {
-                    const p = projectiles[i];
-                    if (p.type === 'bullet') {
-                        if (!enemies.includes(p.target)) { projectiles.splice(i, 1); continue; }
-                        const dx = p.target.x - p.x, dy = p.target.y - p.y, dist = Math.sqrt(dx*dx+dy*dy);
-                        if (dist < p.speed) {
-                            p.target.hp -= p.damage; createDamagePopup(p.target.x, p.target.y, Math.floor(p.damage), p.color);
-                            if (p.target.type === 'boss' && Math.random() < 0.12) spawnBossShieldDrone(p.target);
-                            projectiles.splice(i, 1);
-                        } else { p.x += (dx/dist)*p.speed; p.y += (dy/dist)*p.speed; }
-                    } else if (p.type === 'ball') {
-                        p.life--; const progress = (p.maxLife - p.life) / p.maxLife;
-                        const currentX = p.x + (p.tx - p.x) * progress;
-                        const currentY = p.y + (p.ty - p.y) * progress - Math.sin(progress * Math.PI) * (cellSize * 1.5);
-
-                        if (p.life <= 0) {
-                            playSound('explosion');
-                            enemies.forEach(e => {
-                                if (Math.sqrt((e.x - p.tx)**2 + (e.y - p.ty)**2) < cellSize * 1.4) {
-                                    e.hp -= p.damage; createDamagePopup(e.x, e.y, Math.floor(p.damage), '#ff0055'); createParticles(e.x, e.y, 4, '#ff0055');
-                                }
-                            });
-                            projectiles.splice(i, 1);
-                        } else { p.curX = currentX; p.curY = currentY; }
-                    } else { p.life--; if (p.life <= 0) projectiles.splice(i, 1); }
-                }
-
-                for (let i = particles.length - 1; i >= 0; i--) {
-                    particles[i].x += particles[i].vx; particles[i].y += particles[i].vy; particles[i].life -= 0.04;
-                    if (particles[i].life <= 0) particles.splice(i, 1);
-                }
-                for (let i = damagePopups.length - 1; i >= 0; i--) {
-                    damagePopups[i].y -= 0.4; damagePopups[i].life -= 0.03;
-                    if (damagePopups[i].life <= 0) damagePopups.splice(i, 1);
-                }
-
-                if (waveSpawningDone && enemies.length === 0 && wave > 0) {
-                    const set = DIFFICULTY_SETTINGS[currentDifficulty];
-
-                    // --- достижения по волнам ---
-                    if (wave >= 1) rkcUnlock('first_wave');
-                    if (wave >= 20) rkcUnlock('veteran');
-                    if (currentDifficulty === 'INFINITE' && wave >= 30) rkcUnlock('infinite30');
-
-                    if (wave >= set.maxWave) {
-                        triggerGameOver(true);
-                    } else if (autoWaveEnabled && !autoWaveScheduled) {
-                        autoWaveScheduled = true;
-                        setTimeout(() => {
-                            autoWaveScheduled = false;
-                            if (gameActive && enemies.length === 0) { wave++; spawnWave(); updateUI(); }
-                        }, 1500);
-                    }
-                }
-            }
-            draw(); requestAnimationFrame(gameLoop);
-        }
-
-        function spawnBossShieldDrone(boss) {
-            const drone = {
-                x: boss.x + (Math.random() - 0.5) * 15, y: boss.y + (Math.random() - 0.5) * 15, targetNode: boss.targetNode,
-                hp: 15 + wave * 5, reward: 2, speed: boss.speed * 1.5, size: cellSize * 0.22, type: 'drone', slowTimer: 0
-            };
-            drone.maxHp = drone.hp; enemies.push(drone);
-        }
-
-        function createParticles(x, y, count, color) {
-            for (let i = 0; i < count; i++) {
-                particles.push({ x, y, vx: (Math.random()-0.5)*4, vy: (Math.random()-0.5)*4, life: 1, color });
-            }
-        }
-
-        function draw() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            ctx.save();
-            if (screenShake > 0) ctx.translate((Math.random() - 0.5) * screenShake * 4, (Math.random() - 0.5) * screenShake * 4);
-
-            ctx.strokeStyle = 'rgba(0, 242, 255, 0.015)'; ctx.lineWidth = 1;
-            for(let i=0; i<=GRID_WIDTH; i++) { ctx.beginPath(); ctx.moveTo(i*cellSize, 0); ctx.lineTo(i*cellSize, GRID_HEIGHT*cellSize); ctx.stroke(); }
-            for(let j=0; j<=GRID_HEIGHT; j++) { ctx.beginPath(); ctx.moveTo(0, j*cellSize); ctx.lineTo(GRID_WIDTH*cellSize, j*cellSize); ctx.stroke(); }
-
-            ctx.strokeStyle = '#070718'; ctx.lineWidth = cellSize * 0.75; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-            ctx.beginPath(); ctx.moveTo((path[0].x+0.5)*cellSize, (path[0].y+0.5)*cellSize);
-            path.forEach(p => ctx.lineTo((p.x+0.5)*cellSize, (p.y+0.5)*cellSize)); ctx.stroke();
-            ctx.strokeStyle = 'rgba(0, 242, 255, 0.06)'; ctx.lineWidth = cellSize * 0.12; ctx.stroke();
-
-            let rRad = null; let rX = null; let rY = null;
-            if (selectedTowerType && mouseGridX >= 0 && mouseGridY >= 0) {
-                rRad = GAME_BALANCE.towers[selectedTowerType].range * cellSize; rX = (mouseGridX + 0.5) * cellSize; rY = (mouseGridY + 0.5) * cellSize;
-            } else if (activeSelectedTower) {
-                rRad = activeSelectedTower.range * cellSize; rX = activeSelectedTower.x; rY = activeSelectedTower.y;
-            }
-            if (rRad && rRad > 0) {
-                ctx.save(); ctx.fillStyle = 'rgba(0, 242, 255, 0.03)'; ctx.strokeStyle = 'rgba(0, 242, 255, 0.2)'; ctx.lineWidth = 1;
-                ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.arc(rX, rY, rRad, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.restore();
-            }
-
-            towers.forEach(t => {
-                if (t.type === 'boost') {
-                    ctx.save(); ctx.fillStyle = 'rgba(255, 234, 0, 0.02)'; ctx.strokeStyle = 'rgba(255, 234, 0, 0.1)'; ctx.lineWidth = 1;
-                    ctx.beginPath(); ctx.arc(t.x, t.y, t.range * cellSize, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.restore();
-                }
-            });
-
-            towers.forEach(t => {
-                if (activeSelectedTower === t) {
-                    ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(t.x, t.y, cellSize*0.42, 0, Math.PI*2); ctx.stroke();
-                }
-                ctx.fillStyle = '#0a0a1c'; ctx.strokeStyle = t.color; ctx.lineWidth = 2;
-                ctx.beginPath(); ctx.arc(t.x, t.y, cellSize*0.34, 0, Math.PI*2); ctx.fill(); ctx.stroke();
-
-                ctx.fillStyle = t.color; ctx.save(); ctx.shadowBlur = 6; ctx.shadowColor = t.color;
-                ctx.beginPath(); ctx.arc(t.x, t.y, cellSize*0.14, 0, Math.PI*2); ctx.fill(); ctx.restore();
-
-                if (t.type === 'spawner') { ctx.fillStyle = '#fff'; ctx.fillRect(t.x-cellSize*0.07, t.y-cellSize*0.07, cellSize*0.14, cellSize*0.14); }
-                else if (t.type === 'boost') {
-                    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(t.x, t.y-cellSize*0.1); ctx.lineTo(t.x+cellSize*0.08, t.y+cellSize*0.06); ctx.lineTo(t.x-cellSize*0.08, t.y+cellSize*0.06); ctx.closePath(); ctx.fill();
-                }
-            });
-
-            allies.forEach(a => {
-                ctx.fillStyle = '#00bbff'; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1;
-                ctx.beginPath(); ctx.moveTo(a.x, a.y-a.size); ctx.lineTo(a.x+a.size, a.y); ctx.lineTo(a.x, a.y+a.size); ctx.lineTo(a.x-a.size, a.y); ctx.closePath(); ctx.fill(); ctx.stroke();
-
-                const hpW = (a.hp/a.maxHp)*a.size*1.6;
-                ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.fillRect(a.x-a.size, a.y-a.size*1.4, a.size*2, 2.5);
-                ctx.fillStyle = '#00ff66'; ctx.fillRect(a.x-a.size, a.y-a.size*1.4, hpW, 2.5);
-            });
-
-            enemies.forEach(e => {
-                let bodyColor = '#ff2244';
-                if (e.type === 'tank') bodyColor = '#242435';
-                else if (e.type === 'car') bodyColor = '#eceef2';
-                else if (e.type === 'healer') bodyColor = '#103f10';
-                else if (e.type === 'boss') bodyColor = '#3a0505';
-
-                ctx.fillStyle = bodyColor; ctx.strokeStyle = e.type === 'boss' ? '#ff3300' : (e.type === 'healer' ? '#39ff14' : '#000');
-                ctx.lineWidth = e.type === 'boss' ? 2 : 1;
-
-                ctx.save();
-                if (e.type === 'boss') { ctx.shadowBlur = 8; ctx.shadowColor = '#ff0000'; }
-                else if (e.type === 'healer') { ctx.shadowBlur = 6; ctx.shadowColor = '#39ff14'; }
-
-                ctx.fillRect(e.x-e.size/2, e.y-e.size/2, e.size, e.size); ctx.strokeRect(e.x-e.size/2, e.y-e.size/2, e.size, e.size);
-                ctx.restore();
-
-                if (e.slowTimer > 0) { ctx.fillStyle = 'rgba(0, 229, 255, 0.3)'; ctx.fillRect(e.x-e.size/2, e.y-e.size/2, e.size, e.size); }
-
-                const hpW = (e.hp/e.maxHp)*e.size;
-                ctx.fillStyle = 'rgba(0,0,0,0.7)'; ctx.fillRect(e.x-e.size/2, e.y-e.size*0.8, e.size, 3);
-                ctx.fillStyle = e.type === 'healer' ? '#39ff14' : '#ff2244'; ctx.fillRect(e.x-e.size/2, e.y-e.size*0.8, hpW, 3);
-            });
-
-            projectiles.forEach(p => {
-                if (p.type === 'flame') {
-                    ctx.save(); let grad = ctx.createRadialGradient(p.x, p.y, 2, p.x, p.y, p.r);
-                    grad.addColorStop(0, `rgba(255, 75, 0, ${p.life/15})`); grad.addColorStop(1, 'rgba(255,140,0,0)');
-                    ctx.fillStyle = grad; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2); ctx.fill(); ctx.restore();
-                } else if (p.type === 'bolt') {
-                    ctx.save(); ctx.strokeStyle = p.color; ctx.lineWidth = 1.8; ctx.shadowBlur = 5; ctx.shadowColor = p.color;
-                    ctx.beginPath(); ctx.moveTo(p.x, p.y);
-                    ctx.lineTo((p.x + p.tx)/2 + (Math.random()-0.5)*12, (p.y + p.ty)/2 + (Math.random()-0.5)*12); ctx.lineTo(p.tx, p.ty); ctx.stroke(); ctx.restore();
-                } else if (p.type === 'beam') {
-                    ctx.save(); ctx.strokeStyle = p.color; ctx.lineWidth = 2.5; ctx.shadowBlur = 6; ctx.shadowColor = p.color;
-                    ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.tx, p.ty); ctx.stroke(); ctx.restore();
-                } else if (p.type === 'ball') {
-                    ctx.save(); ctx.fillStyle = p.color; ctx.shadowBlur = 8; ctx.shadowColor = p.color;
-                    ctx.beginPath(); ctx.arc(p.curX || p.x, p.curY || p.y, 5, 0, Math.PI*2); ctx.fill(); ctx.restore();
-                } else if (p.type === 'rail') {
-                    ctx.save();
-                    ctx.strokeStyle = p.color;
-                    ctx.lineWidth = 3 * (p.life / 6);
-                    ctx.globalAlpha = p.life / 6;
-                    ctx.shadowBlur = 10; ctx.shadowColor = p.color;
-                    ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.tx, p.ty); ctx.stroke();
-                    ctx.restore();
-                } else {
-                    ctx.fillStyle = p.color; ctx.save(); ctx.shadowBlur = 4; ctx.shadowColor = p.color;
-                    ctx.beginPath(); ctx.arc(p.x, p.y, 2.5, 0, Math.PI*2); ctx.fill(); ctx.restore();
-                }
-            });
-
-            particles.forEach(p => { ctx.save(); ctx.globalAlpha = p.life; ctx.fillStyle = p.color; ctx.fillRect(p.x, p.y, 2.5, 2.5); ctx.restore(); });
-            damagePopups.forEach(dp => { ctx.save(); ctx.fillStyle = dp.color; ctx.globalAlpha = dp.life; ctx.font = 'bold 9px monospace'; ctx.fillText(dp.text, dp.x, dp.y); ctx.restore(); });
-
-            ctx.restore();
-        }
-
-        window.onload = init;
-    </script>
+    <script src="./xizus-faerg/core.js"></script>
+    <script src="./xizus-faerg/ui.js"></script>
+    <script src="./xizus-faerg/systems.js"></script>
+    <script src="./xizus-faerg/combat.js"></script>
+    <script src="./xizus-faerg/render.js"></script>
 </body>
 </html>
