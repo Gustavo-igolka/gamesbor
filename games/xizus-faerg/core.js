@@ -56,7 +56,7 @@
                     fireRate: 20, maxFireRate: 150, rampStep: 20, coolStep: 5,
                     color: '#f97316', type: 'mg',
                     desc: 'Бьёт по самому слабому по ХП врагу. Разгоняется в бою, простой сбрасывает скорострельность.'
-                }
+                },
                 venom: { id:'venom', family:'Ядовитые', name:'ТОКСИЧНЫЙ РАСПЫЛИТЕЛЬ', cost:390, range:2.7, damage:1.1, fireRate:28, color:'#84cc16', type:'poison', desc:'Накладывает яд: периодический урон в течение 3 секунд.' },
                 cryoMine: { id:'cryoMine', family:'Ледяные', name:'КРИО-МИНА', cost:360, range:1.9, damage:24, fireRate:75, color:'#67e8f9', type:'mine', desc:'Подрывает ближайшую группу и ненадолго замедляет её.' },
                 pulseGate: { id:'pulseGate', family:'Оборотные', name:'ИМПУЛЬСНЫЕ ВОРОТА', cost:440, range:2.1, damage:8, fireRate:32, chainTargets:5, color:'#a78bfa', type:'chain', desc:'Разветвлённый импульс поражает до пяти целей.' }
