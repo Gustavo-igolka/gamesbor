@@ -59,7 +59,15 @@
                 },
                 venom: { id:'venom', family:'Ядовитые', name:'ТОКСИЧНЫЙ РАСПЫЛИТЕЛЬ', cost:390, range:2.7, damage:1.1, fireRate:28, color:'#84cc16', type:'poison', desc:'Накладывает яд: периодический урон в течение 3 секунд.' },
                 cryoMine: { id:'cryoMine', family:'Ледяные', name:'КРИО-МИНА', cost:360, range:1.9, damage:24, fireRate:75, color:'#67e8f9', type:'mine', desc:'Подрывает ближайшую группу и ненадолго замедляет её.' },
-                pulseGate: { id:'pulseGate', family:'Оборотные', name:'ИМПУЛЬСНЫЕ ВОРОТА', cost:440, range:2.1, damage:8, fireRate:32, chainTargets:5, color:'#a78bfa', type:'chain', desc:'Разветвлённый импульс поражает до пяти целей.' }
+                pulseGate: { id:'pulseGate', family:'Оборотные', name:'ИМПУЛЬСНЫЕ ВОРОТА', cost:440, range:2.1, damage:8, fireRate:32, chainTargets:5, color:'#a78bfa', type:'chain', desc:'Разветвлённый импульс поражает до пяти целей.' },
+                longshot: { id:'longshot', family:'Прямые', name:'ДАЛЬНОБОЙ', cost:620, range:6.2, damage:190, fireRate:240, color:'#fb7185', type:'sniper', desc:'Экстремальная дальность и тяжёлый точечный выстрел.' },
+                arc: { id:'arc', family:'Энергетические', name:'ДУГОВОЙ РАЗРЯД', cost:510, range:2.8, damage:11, fireRate:38, chainTargets:4, color:'#c084fc', type:'chain', desc:'Быстро перебрасывает электрический разряд между четырьмя целями.' },
+                inferno: { id:'inferno', family:'Огненные', name:'ИНФЕРНО', cost:540, range:2.0, damage:1.8, fireRate:5, color:'#f97316', type:'area', desc:'Широкий огненный конус с высоким постоянным уроном.' },
+                siege: { id:'siege', family:'Взрывные', name:'ОСАДНАЯ ПУШКА', cost:690, range:4.2, damage:112, fireRate:155, color:'#e879f9', type:'mortar', desc:'Медленный артиллерийский залп с мощным взрывом.' },
+                scout: { id:'scout', family:'Прямые', name:'РАЗВЕДЧИК', cost:125, range:3.1, damage:10, fireRate:13, color:'#38bdf8', type:'single', desc:'Дешёвая башня для ранней обороны и длинных линий.' },
+                barrage: { id:'barrage', family:'Прямые', name:'БАРРАЖ', cost:470, range:3.4, damage:7.5, fireRate:14, maxFireRate:110, rampStep:16, coolStep:4, color:'#fb923c', type:'mg', desc:'Длительная очередь с постепенным разгоном.' },
+                relay: { id:'relay', family:'Поддержка', name:'РЕТРАНСЛЯТОР', cost:390, range:2.2, damage:0, fireRate:0, color:'#facc15', type:'boost', desc:'Расширенная зона поддержки соседних башен.' },
+                droneBay: { id:'droneBay', family:'Спавнеры', name:'АНГАР ДРОНОВ', cost:560, range:0, damage:0, fireRate:390, color:'#fde047', type:'spawner', desc:'Выпускает быстрые отряды перехвата на маршрут.' }
             },
             mercenaries: {
                 baseHp: 50.25,
