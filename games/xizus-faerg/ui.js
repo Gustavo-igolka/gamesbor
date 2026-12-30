@@ -104,7 +104,7 @@
 
         function initInventoryUI() {
             inventoryList.innerHTML = '';
-            Object.values(GAME_BALANCE.towers).forEach(t => {
+            Object.values(GAME_BALANCE.towers).sort((a, b) => (a.family || '').localeCompare(b.family || '')).forEach(t => {
                 if (t.id === 'plasma' && !globalUpgrades.unlockPlasma) return;
                 if (t.id === 'booster' && !globalUpgrades.unlockBooster) return;
 
@@ -114,6 +114,7 @@
                 div.innerHTML = `
                     <div class="flex flex-col text-left">
                         <span class="text-xs font-bold text-slate-200">${t.name}</span>
+                        <span class="text-[8px] uppercase tracking-wider text-cyan-400/80">${t.family || "Базовые"}</span>
                         <span class="text-[9px] text-slate-400">${t.desc}</span>
                     </div>
                     <div class="text-[10px] font-mono text-yellow-400 font-bold">$${t.cost}</div>
@@ -138,7 +139,7 @@
                 btn.id = `btn-${t.id}`;
                 btn.className = 'tower-btn rounded-lg flex flex-col items-center justify-center h-11 md:h-14 transition-all p-1';
                 btn.onclick = (e) => { e.stopPropagation(); selectTower(t.id); };
-                btn.innerHTML = `<span class="tracking-tight text-[9px] md:text-[11px] font-black uppercase leading-tight">${t.name}</span><span class="text-[9px] font-mono opacity-90 font-bold mt-0.5">$${t.cost}</span>`;
+                btn.innerHTML = `<span class="tracking-tight text-[9px] md:text-[11px] font-black uppercase leading-tight">${t.name}</span><span class="text-[7px] opacity-70 uppercase">${t.family || "Базовые"}</span><span class="text-[9px] font-mono opacity-90 font-bold mt-0.5">$${t.cost}</span>`;
                 towerSlots.insertBefore(btn, nextWaveBtn);
             });
             updateUI();
