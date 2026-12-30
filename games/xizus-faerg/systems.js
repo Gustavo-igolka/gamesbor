@@ -43,7 +43,7 @@
         function devUnlockAll() {
             globalUpgrades.unlockPlasma = true;
             globalUpgrades.unlockBooster = true;
-            selectedInventory = Object.keys(GAME_BALANCE.towers);
+            selectedInventory = ['basic', 'fast', 'venom', 'pulseGate'];
             saveProgression();
             initInventoryUI(); renderTowerButtons();
         }
