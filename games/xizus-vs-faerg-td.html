@@ -224,38 +224,132 @@
     </div>
 
     <div id="help-screen" class="absolute inset-0 z-40 hidden flex-col items-center justify-center p-4 bg-slate-950/98 neo-blur">
-        <div class="w-full max-w-xl text-left bg-slate-900/60 border border-slate-800 p-5 rounded-xl flex flex-col max-h-[85vh]">
-            <h2 class="text-xl font-black text-white italic mb-3 shrink-0">ИНСТРУКТАЖ И СИСТЕМЫ</h2>
-
-            <div class="flex-grow min-height-0 overflow-y-auto space-y-3 pr-1 text-[11px] text-slate-300 leading-relaxed">
-                <div>
-                    <h3 class="text-cyan-400 font-bold uppercase mb-0.5">СУТЬ ОПЕРАЦИИ</h3>
-                    <p>Защищайте сектор, размещая оборонительные башни вне дороги. Не допускайте прорыва штурмовых единиц Xizus к ядру базы.</p>
-                </div>
-                <div>
-                    <h3 class="text-cyan-400 font-bold uppercase mb-0.5">СИСТЕМА ИНВЕНТАРЯ</h3>
-                    <p>Перед боем нажмите кнопку <span class="text-cyan-300 font-bold">Инвентарь</span> вверху экрана, чтобы выбрать 4 активные башни для миссии.</p>
-                </div>
-                <div>
-                    <h3 class="text-yellow-400 font-bold uppercase mb-0.5">ОСОБЫЕ ТУРРЕЛИ</h3>
-                    <p>
-                        <span class="text-cyan-300 font-bold">Крио-Луч:</span> Замораживает и замедляет врагов на 55%.<br>
-                        <span class="text-pink-500 font-bold">Плазма (Мортира):</span> Медленный, но огромный урон по площади.<br>
-                        <span class="text-red-500 font-bold">Снайпер (Рельсотрон):</span> Дальнобойное орудие, бьющее строго по приоритетным целям.<br>
-                        <span class="text-yellow-400 font-bold">Усилитель (Бустер):</span> Повышает урон соседних башен на +30%.
-                    </p>
-                </div>
-                <div>
-                    <h3 class="text-lime-400 font-bold uppercase mb-0.5">СЕМЕЙСТВА БАШЕН И ЭФФЕКТЫ</h3>
-                    <p><b class="text-lime-300">Ядовитые:</b> периодический урон. <b class="text-cyan-300">Ледяные:</b> замедление и контроль групп. <b class="text-orange-300">Огненные:</b> урон по области. <b class="text-pink-300">Взрывные:</b> уничтожение скоплений. Семейство описывает боевую роль башни.</p>
-                </div>
-                <div>
-                    <h3 class="text-purple-300 font-bold uppercase mb-0.5">КОРПОРАТИВНАЯ ВОЙНА</h3>
-                    <p><b class="text-cyan-300">Xizus Industries</b> строит автономные кибернетические миры и стремится подчинить квантовые маршруты. <b class="text-yellow-300">Faerg Systems</b> защищает независимые сектора и добывает энергию из нестабильных ядер. Конфликт начался после исчезновения общего протокола связи: обе корпорации считают другую виновной в катастрофе.</p>
-                </div>
+        <div class="w-full max-w-2xl text-left bg-slate-900/70 border border-cyan-900/60 p-4 md:p-5 rounded-xl flex flex-col max-h-[88vh]">
+            <div class="shrink-0 mb-3">
+                <div class="text-[9px] text-cyan-400 font-black uppercase tracking-[0.25em]">FAERG SYSTEMS // ВНУТРЕННИЙ АРХИВ</div>
+                <h2 class="text-xl md:text-2xl font-black text-white italic">СПРАВОЧНИК ОПЕРАЦИИ</h2>
+                <p class="text-[10px] text-slate-400 mt-1">Тактические сведения, классификация угроз и рассекреченные записи персонала.</p>
             </div>
 
-            <button onclick="showScreen('main-menu')" class="mt-4 w-full py-2.5 bg-slate-800 hover:bg-slate-700 text-white font-bold rounded uppercase tracking-wider text-xs shrink-0">Вернуться</button>
+            <div class="flex-grow min-h-0 overflow-y-auto space-y-3 pr-1 text-[11px] text-slate-300 leading-relaxed">
+                <section class="bg-slate-950/60 border border-cyan-500/25 rounded-lg p-3">
+                    <h3 class="text-cyan-300 font-black uppercase tracking-wider mb-2">01 // Что происходит</h3>
+                    <p class="mb-2">Квантовые маршруты связывают автономные кибернетические миры. После аварии общего коммуникационного протокола связь между секторами оборвалась, а на маршрутах появились вооружённые штурмовые единицы.</p>
+                    <p class="mb-2"><b class="text-cyan-300">Xizus Industries</b> развивает и расширяет сеть кибернетических миров. <b class="text-yellow-300">Faerg Systems</b> удерживает независимые сектора и защищает их энергетические ядра. Каждая сторона обвиняет другую в саботаже протокола.</p>
+                    <p>Вы управляете обороной сектора Faerg. Враги движутся по отмеченному маршруту к ядру. Размещайте башни рядом с дорогой, уничтожайте наступающие волны и не позволяйте противнику исчерпать запас целостности базы.</p>
+                    <p class="mt-2 text-slate-400">Кредиты тратятся на строительство. Башни нельзя ставить на дорогу. Кнопка «Инвентарь» позволяет выбрать до четырёх доступных типов башен для текущей операции. Фермы приносят кредиты в начале волн.</p>
+                </section>
+
+                <section class="bg-slate-950/60 border border-fuchsia-500/25 rounded-lg p-3">
+                    <h3 class="text-fuchsia-300 font-black uppercase tracking-wider mb-2">02 // Режимы игры</h3>
+                    <div class="space-y-2">
+                        <div><b class="text-white">Обычный</b><p>Базовый темп операции. Стандартные волны, а босс появляется на каждой десятой волне.</p></div>
+                        <div><b class="text-white">Натиск</b><p>В каждой волне примерно в полтора раза больше противников. Подкрепления прибывают чаще — интервал появления сокращён.</p></div>
+                        <div><b class="text-white">Охота на боссов</b><p>Босс-волны происходят каждые пять волн вместо десяти. Между ними всё ещё встречаются обычные штурмовые единицы.</p></div>
+                    </div>
+                    <div class="border-t border-slate-800 mt-3 pt-3">
+                        <div class="font-bold text-slate-200 mb-1">Уровни сложности</div>
+                        <ul class="list-disc pl-4 space-y-1">
+                            <li><b class="text-emerald-300">Легко:</b> враги слабее, больше стартовых кредитов и жизней.</li>
+                            <li><b class="text-cyan-300">Нормально:</b> стандартные параметры операции.</li>
+                            <li><b class="text-red-300">Сложно:</b> враги прочнее, меньше стартовых кредитов и жизней; награда кристаллами выше.</li>
+                            <li><b class="text-purple-300">Бездна:</b> одна жизнь и бесконечные волны с растущей силой противника.</li>
+                        </ul>
+                    </div>
+                    <div class="border-t border-slate-800 mt-3 pt-3">
+                        <div class="font-bold text-slate-200 mb-1">Карты</div>
+                        <p><b class="text-white">Фронтир Фаэрга</b> — базовый маршрут с несколькими поворотами. <b class="text-white">Перекрёсток</b> — длинный зигзагообразный путь. <b class="text-white">Спиральный узел</b> — маршрут с чередующимися разворотами вокруг центральной зоны.</p>
+                    </div>
+                </section>
+
+                <section class="bg-slate-950/60 border border-blue-500/25 rounded-lg p-3">
+                    <h3 class="text-blue-300 font-black uppercase tracking-wider mb-2">03 // Башни</h3>
+                    <p class="text-slate-400 mb-2">Стоимость указана в кредитах. Дальность — радиус атаки в клетках. Описание отражает назначение башни в бою.</p>
+                    <div class="space-y-2">
+                        <div><b class="text-cyan-300">Пульсар — 75</b><p>Универсальная одиночная башня. Надёжный базовый урон.</p></div>
+                        <div><b class="text-green-300">Лазер — 200</b><p>Быстрая стрельба с небольшим уроном за попадание.</p></div>
+                        <div><b class="text-violet-300">Тесла — 250</b><p>Энергетическая цепная атака, поражающая до трёх целей.</p></div>
+                        <div><b class="text-yellow-300">Наёмник — 350</b><p>Вызывает союзного бойца на маршрут. Боец задерживает врагов и наносит им контактный урон.</p></div>
+                        <div><b class="text-orange-300">Огнемёт — 300</b><p>Поражает всех врагов в радиусе. Чем дольше ведёт огонь, тем выше его текущий урон.</p></div>
+                        <div><b class="text-cyan-200">Крио-луч — 150</b><p>Замедляет выбранную цель. Эффект снижает скорость передвижения примерно на 55%.</p></div>
+                        <div><b class="text-pink-300">Плазма — 420</b><p>Медленная мортира. Снаряд наносит большой взрывной урон по области.</p></div>
+                        <div><b class="text-yellow-200">Бустер — 280</b><p>Не атакует. Увеличивает урон башен в своём радиусе на 30%.</p></div>
+                        <div><b class="text-red-300">Снайпер — 480</b><p>Дальнобойная башня с высоким разовым уроном. Приоритет целей: медик, босс, танк, затем наиболее живучий противник.</p></div>
+                        <div><b class="text-green-300">Ферма — 250</b><p>Не атакует. Даёт 60 кредитов за каждую новую волну.</p></div>
+                        <div><b class="text-orange-300">Пулемёт — 320</b><p>Стреляет по противнику с наименьшим запасом здоровья. Во время непрерывной стрельбы разгоняется, а без цели постепенно остывает.</p></div>
+                        <div><b class="text-lime-300">Токсичный распылитель — 390</b><p>Накладывает яд на цель. Яд наносит периодический урон в течение трёх секунд.</p></div>
+                        <div><b class="text-cyan-200">Крио-мина — 360</b><p>Взрывает группу противников вокруг выбранной цели и ненадолго замедляет задетых врагов.</p></div>
+                        <div><b class="text-violet-300">Импульсные ворота — 440</b><p>Цепной импульс поражает до пяти целей в радиусе.</p></div>
+                        <div><b class="text-rose-300">Дальнобой — 620</b><p>Улучшенная дальнобойная пушка с увеличенной дистанцией и мощным точечным выстрелом.</p></div>
+                        <div><b class="text-purple-300">Дуговой разряд — 510</b><p>Энергетическая цепная атака, которая может задеть до четырёх врагов.</p></div>
+                        <div><b class="text-orange-300">Инферно — 540</b><p>Огненная башня с постоянным уроном по всем противникам в зоне поражения.</p></div>
+                        <div><b class="text-fuchsia-300">Осадная пушка — 690</b><p>Тяжёлая артиллерия. Медленно выпускает снаряд, наносящий мощный урон по области.</p></div>
+                        <div><b class="text-sky-300">Разведчик — 125</b><p>Недорогая башня с хорошей дальностью. Подходит для ранней обороны.</p></div>
+                        <div><b class="text-orange-200">Барраж — 470</b><p>Очередная башня. Постепенно разгоняет скорострельность, пока ведёт огонь.</p></div>
+                        <div><b class="text-yellow-200">Ретранслятор — 390</b><p>Усилитель с увеличенной зоной поддержки. Повышает урон союзных башен поблизости.</p></div>
+                        <div><b class="text-amber-200">Ангар дронов — 560</b><p>Периодически выпускает быстрые союзные отряды перехвата на маршрут.</p></div>
+                    </div>
+                </section>
+
+                <section class="bg-slate-950/60 border border-red-500/25 rounded-lg p-3">
+                    <h3 class="text-red-300 font-black uppercase tracking-wider mb-2">04 // Враги</h3>
+                    <div class="space-y-2">
+                        <div><b class="text-red-300">Дрон</b><p>Стандартная штурмовая единица. Средние скорость и запас здоровья.</p></div>
+                        <div><b class="text-slate-200">Бронемашина</b><p>Быстрее стандартного дрона, но менее живучая.</p></div>
+                        <div><b class="text-slate-300">Танк</b><p>Медленный и крупный противник с большим запасом здоровья. При прорыве отнимает три единицы целостности.</p></div>
+                        <div><b class="text-green-300">Медик</b><p>Периодически восстанавливает здоровье ближайшим союзным врагам.</p></div>
+                        <div><b class="text-orange-300">Бегун</b><p>Очень быстрый, но хрупкий противник. Сложнее удержать его на длинных участках маршрута.</p></div>
+                        <div><b class="text-violet-300">Глушитель</b><p>Тяжёлая единица радиоэлектронной борьбы. Пока находится рядом с башней, мешает ей стрелять и сбрасывает её цикл атаки.</p></div>
+                        <div><b class="text-red-400">Босс</b><p>Крупная и крайне живучая цель. При прорыве отнимает десять единиц целостности. При попадании по боссу некоторые обычные снаряды могут вызвать появление дрона сопровождения.</p></div>
+                    </div>
+                </section>
+
+                <section class="bg-slate-950/60 border border-lime-500/25 rounded-lg p-3">
+                    <h3 class="text-lime-300 font-black uppercase tracking-wider mb-2">05 // Семейства</h3>
+                    <p class="mb-2">Семейство показывает основную специализацию башни. Оно помогает собрать состав обороны, но не заменяет описание конкретной башни.</p>
+                    <div class="space-y-1.5">
+                        <p><b class="text-cyan-300">Прямые:</b> точечная стрельба по отдельным целям и универсальная оборона.</p>
+                        <p><b class="text-violet-300">Энергетические:</b> электрические разряды и цепное поражение нескольких врагов.</p>
+                        <p><b class="text-yellow-300">Спавнеры:</b> создают союзных бойцов, которые взаимодействуют с противниками непосредственно на маршруте.</p>
+                        <p><b class="text-orange-300">Огненные:</b> постоянный урон по нескольким целям в зоне поражения.</p>
+                        <p><b class="text-cyan-200">Ледяные:</b> замедление и контроль продвижения врагов.</p>
+                        <p><b class="text-pink-300">Взрывные:</b> мощный разовый урон по области.</p>
+                        <p><b class="text-yellow-200">Поддержка:</b> усиливает боевые башни поблизости.</p>
+                        <p><b class="text-green-300">Экономические:</b> увеличивает доход и помогает финансировать оборону.</p>
+                        <p><b class="text-lime-300">Ядовитые:</b> накладывает длительный периодический урон.</p>
+                        <p><b class="text-violet-200">Оборотные:</b> распределяет импульсный урон между несколькими целями.</p>
+                    </div>
+                </section>
+
+                <section class="bg-slate-950/60 border border-amber-500/25 rounded-lg p-3">
+                    <h3 class="text-amber-300 font-black uppercase tracking-wider mb-2">06 // Записи сотрудников</h3>
+                    <p class="text-slate-400 mb-3">Фрагменты внутренней переписки и полевых заметок Faerg Systems. Часть материалов восстановлена из повреждённых журналов после потери связи.</p>
+                    <div class="space-y-3">
+                        <article class="border-l-2 border-cyan-500 pl-3">
+                            <div class="text-[9px] text-cyan-400 font-bold uppercase">Инженер обороны // Запись 014</div>
+                            <p class="italic text-slate-200">«Не ставьте пульсары вплотную друг к другу только потому, что они дешёвые. Перекрытие зон полезно, но один бустер в правильной точке иногда делает больше, чем ещё три ствола».</p>
+                        </article>
+                        <article class="border-l-2 border-red-500 pl-3">
+                            <div class="text-[9px] text-red-400 font-bold uppercase">Офицер наблюдения // Запись 027</div>
+                            <p class="italic text-slate-200">«Бронемашины идут быстрее, чем кажется по телеметрии. Если линия огня рассчитана только на медленные цели, они проскочат. Оставьте дальнобойную башню на длинном прямом участке».</p>
+                        </article>
+                        <article class="border-l-2 border-violet-500 pl-3">
+                            <div class="text-[9px] text-violet-400 font-bold uppercase">Специалист РЭБ // Запись 041</div>
+                            <p class="italic text-slate-200">«Глушитель не обязан уничтожать турель. Ему достаточно подойти близко и сорвать синхронизацию. Не допускайте, чтобы он добрался до центра плотной обороны».</p>
+                        </article>
+                        <article class="border-l-2 border-yellow-500 pl-3">
+                            <div class="text-[9px] text-yellow-400 font-bold uppercase">Экономист сектора // Запись 052</div>
+                            <p class="italic text-slate-200">«Ферма не спасёт сектор сама по себе. Но если пережить первые волны, дополнительный доход позволит перейти от дешёвой линии к полноценной системе поддержки».</p>
+                        </article>
+                        <article class="border-l-2 border-amber-500 pl-3">
+                            <div class="text-[9px] text-amber-400 font-bold uppercase">Директор проекта // Запись 063 // Фрагмент</div>
+                            <p class="italic text-slate-200">«В отчёте Xizus написано, что Faerg первой нарушила протокол. В нашем журнале — обратное. Пока не восстановим исходный пакет связи, мы даже не знаем, кто запустил аварию. Знаем только, что кто-то продолжает отправлять сюда машины».</p>
+                        </article>
+                    </div>
+                </section>
+            </div>
+
+            <button onclick="showScreen('main-menu')" class="mt-3 w-full py-2.5 bg-slate-800 hover:bg-slate-700 text-white font-bold rounded uppercase tracking-wider text-xs shrink-0">Вернуться</button>
         </div>
     </div>
 
