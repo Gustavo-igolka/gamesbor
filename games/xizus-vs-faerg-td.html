@@ -183,6 +183,21 @@
             </button>
         </div>
 
+        <div class="w-full max-w-xl mb-4">
+            <div class="text-[10px] text-cyan-300 font-black uppercase tracking-widest mb-2">КАРТА ОПЕРАЦИИ</div>
+            <div class="grid grid-cols-3 gap-2">
+                <button data-map="frontier" onclick="selectMap('frontier')" class="ring-2 ring-cyan-400 p-2 rounded-lg bg-cyan-950/40 border border-cyan-500/30 text-[10px] font-bold text-white">ФРОНТИР</button>
+                <button data-map="switchback" onclick="selectMap('switchback')" class="p-2 rounded-lg bg-slate-900 border border-slate-700 text-[10px] font-bold text-white">ПЕРЕКРЁСТОК</button>
+                <button data-map="spiral" onclick="selectMap('spiral')" class="p-2 rounded-lg bg-slate-900 border border-slate-700 text-[10px] font-bold text-white">СПИРАЛЬ</button>
+            </div>
+            <div class="text-[10px] text-fuchsia-300 font-black uppercase tracking-widest mt-3 mb-2">РЕЖИМ ОПЕРАЦИИ</div>
+            <div class="grid grid-cols-3 gap-2">
+                <button data-mode="STANDARD" onclick="selectMode('STANDARD')" class="ring-2 ring-fuchsia-400 p-2 rounded-lg bg-fuchsia-950/30 border border-fuchsia-500/30 text-[10px] font-bold text-white">ОБЫЧНЫЙ</button>
+                <button data-mode="RUSH" onclick="selectMode('RUSH')" class="p-2 rounded-lg bg-slate-900 border border-slate-700 text-[10px] font-bold text-white">НАТИСК</button>
+                <button data-mode="BOSS_RUSH" onclick="selectMode('BOSS_RUSH')" class="p-2 rounded-lg bg-slate-900 border border-slate-700 text-[10px] font-bold text-white">ОХОТА НА БОССОВ</button>
+            </div>
+        </div>
+
         <button onclick="showScreen('main-menu')" class="px-8 py-2.5 border border-slate-700 hover:bg-slate-900 text-slate-300 rounded font-bold text-xs uppercase tracking-widest transition-colors">ВЕРНУТЬСЯ НА БАЗУ</button>
     </div>
 
